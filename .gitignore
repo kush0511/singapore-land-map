@@ -1,0 +1,22 @@
+# build outputs and local data (see pipeline/README.md for how to fetch / rebuild)
+build/
+site/tiles/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+pipeline/data/osm/
+pipeline/data/overture/
+pipeline/data/ura_master_plan/
+pipeline/data/derived/
+pipeline/data/worldcover/
+pipeline/data/coastline/
+pipeline/mockups/v8/build/
+pipeline/mockups/v8/renders/
+pipeline/mockups/v8/previews/
+pipeline/mockups/v8/qa_results/
+pipeline/mockups/v8/library/*.png
+pipeline/mockups/v6/cache/
+pipeline/mockups/v7/cache/
+pipeline/mockups/render3d/
+pipeline/mockups/shared-data/

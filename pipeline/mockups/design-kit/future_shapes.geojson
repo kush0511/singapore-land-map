@@ -1,0 +1,932 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LI_W",
+    "name": "Long Island – west landmass",
+    "project": "Long Island (East Coast)",
+    "phase": "Main reclamation – west landmass (Marina East to Siglap)",
+    "status": "proposed",
+    "year_label": "2030s–2050s",
+    "area_ha_published": null,
+    "area_ha_traced": 505,
+    "source_url": "https://isomer-user-content.by.gov.sg/467/c4919185-596e-4619-828f-821fc37cf3d6/LI_public_plan_08aug.jpg | https://www.ura.gov.sg/land-planning/planning-strategies/urban-resilience/long-island/",
+    "confidence": "high",
+    "note": "One of three landmasses in URA's public 'Long Island' concept plan; ~800 ha is the published total for all land, 645 ha traced across LI_W+LI_C+LI_E (diagrammatic plan; edges snapped to plate coastline). Final profile subject to technical studies."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.87765,
+       1.28071
+      ],
+      [
+       103.87742,
+       1.27964
+      ],
+      [
+       103.87938,
+       1.27813
+      ],
+      [
+       103.88465,
+       1.27934
+      ],
+      [
+       103.89369,
+       1.2822
+      ],
+      [
+       103.90664,
+       1.28627
+      ],
+      [
+       103.91628,
+       1.28928
+      ],
+      [
+       103.92712,
+       1.29259
+      ],
+      [
+       103.92607,
+       1.2941
+      ],
+      [
+       103.92381,
+       1.2959
+      ],
+      [
+       103.91929,
+       1.29726
+      ],
+      [
+       103.91176,
+       1.29726
+      ],
+      [
+       103.90423,
+       1.2959
+      ],
+      [
+       103.89575,
+       1.29391
+      ],
+      [
+       103.89325,
+       1.29341
+      ],
+      [
+       103.88615,
+       1.28851
+      ],
+      [
+       103.88035,
+       1.28361
+      ],
+      [
+       103.87765,
+       1.28071
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LI_C",
+    "name": "Long Island – central island",
+    "project": "Long Island (East Coast)",
+    "phase": "Main reclamation – central island (Bedok)",
+    "status": "proposed",
+    "year_label": "2030s–2050s",
+    "area_ha_published": null,
+    "area_ha_traced": 105,
+    "source_url": "https://isomer-user-content.by.gov.sg/467/c4919185-596e-4619-828f-821fc37cf3d6/LI_public_plan_08aug.jpg | https://www.ura.gov.sg/land-planning/planning-strategies/urban-resilience/long-island/",
+    "confidence": "high",
+    "note": "One of three landmasses in URA's public 'Long Island' concept plan; ~800 ha is the published total for all land, 645 ha traced across LI_W+LI_C+LI_E (diagrammatic plan; edges snapped to plate coastline). Final profile subject to technical studies."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.93284,
+       1.295
+      ],
+      [
+       103.93314,
+       1.2947
+      ],
+      [
+       103.94339,
+       1.29861
+      ],
+      [
+       103.95543,
+       1.30268
+      ],
+      [
+       103.96477,
+       1.30584
+      ],
+      [
+       103.96417,
+       1.30705
+      ],
+      [
+       103.96221,
+       1.3069
+      ],
+      [
+       103.95543,
+       1.30479
+      ],
+      [
+       103.9464,
+       1.30268
+      ],
+      [
+       103.93736,
+       1.30027
+      ],
+      [
+       103.93345,
+       1.29741
+      ],
+      [
+       103.93284,
+       1.295
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LI_E",
+    "name": "Long Island – east island",
+    "project": "Long Island (East Coast)",
+    "phase": "Main reclamation – east island (to Tanah Merah)",
+    "status": "proposed",
+    "year_label": "2030s–2050s",
+    "area_ha_published": null,
+    "area_ha_traced": 40,
+    "source_url": "https://isomer-user-content.by.gov.sg/467/c4919185-596e-4619-828f-821fc37cf3d6/LI_public_plan_08aug.jpg | https://www.ura.gov.sg/land-planning/planning-strategies/urban-resilience/long-island/",
+    "confidence": "high",
+    "note": "One of three landmasses in URA's public 'Long Island' concept plan; ~800 ha is the published total for all land, 645 ha traced across LI_W+LI_C+LI_E (diagrammatic plan; edges snapped to plate coastline). Final profile subject to technical studies."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.97049,
+       1.30855
+      ],
+      [
+       103.9723,
+       1.30886
+      ],
+      [
+       103.97953,
+       1.31307
+      ],
+      [
+       103.98435,
+       1.31548
+      ],
+      [
+       103.97925,
+       1.31581
+      ],
+      [
+       103.97953,
+       1.31548
+      ],
+      [
+       103.97501,
+       1.31383
+      ],
+      [
+       103.9711,
+       1.31096
+      ],
+      [
+       103.97049,
+       1.30855
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LI_RES",
+    "name": "Long Island – new reservoir (water)",
+    "project": "Long Island (East Coast)",
+    "phase": "Freshwater reservoir enclosed by the islands (water body, not land)",
+    "status": "proposed",
+    "year_label": "2030s–2050s",
+    "area_ha_published": null,
+    "area_ha_traced": 511,
+    "source_url": "https://isomer-user-content.by.gov.sg/467/c4919185-596e-4619-828f-821fc37cf3d6/LI_public_plan_08aug.jpg | https://www.ura.gov.sg/land-planning/planning-strategies/urban-resilience/long-island/",
+    "confidence": "high",
+    "note": "Water body between existing coast and the three landmasses, closed by two barrages/pumping stations. North edge follows the plate coastline. Draw as water, not land."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.89575,
+       1.29391
+      ],
+      [
+       103.90423,
+       1.2959
+      ],
+      [
+       103.91176,
+       1.29726
+      ],
+      [
+       103.91929,
+       1.29726
+      ],
+      [
+       103.92381,
+       1.2959
+      ],
+      [
+       103.92607,
+       1.2941
+      ],
+      [
+       103.92712,
+       1.29259
+      ],
+      [
+       103.93284,
+       1.295
+      ],
+      [
+       103.93345,
+       1.29741
+      ],
+      [
+       103.93736,
+       1.30027
+      ],
+      [
+       103.9464,
+       1.30268
+      ],
+      [
+       103.95543,
+       1.30479
+      ],
+      [
+       103.96221,
+       1.3069
+      ],
+      [
+       103.96417,
+       1.30705
+      ],
+      [
+       103.96477,
+       1.30614
+      ],
+      [
+       103.97049,
+       1.30855
+      ],
+      [
+       103.9711,
+       1.31096
+      ],
+      [
+       103.97501,
+       1.31383
+      ],
+      [
+       103.97652,
+       1.31458
+      ],
+      [
+       103.97925,
+       1.31581
+      ],
+      [
+       103.97725,
+       1.31531
+      ],
+      [
+       103.97005,
+       1.31571
+      ],
+      [
+       103.96485,
+       1.31381
+      ],
+      [
+       103.95855,
+       1.31211
+      ],
+      [
+       103.95205,
+       1.31041
+      ],
+      [
+       103.94395,
+       1.30891
+      ],
+      [
+       103.93995,
+       1.30721
+      ],
+      [
+       103.93405,
+       1.30501
+      ],
+      [
+       103.92835,
+       1.30361
+      ],
+      [
+       103.91985,
+       1.30161
+      ],
+      [
+       103.91235,
+       1.29901
+      ],
+      [
+       103.90065,
+       1.29561
+      ],
+      [
+       103.89575,
+       1.29391
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LI_PW1",
+    "name": "Long Island preparatory works – Phase 1 (PW-West)",
+    "project": "Long Island (East Coast)",
+    "phase": "Preparatory works Phase 1, west of Bedok Jetty (seabed clearing, sand bunds, infill)",
+    "status": "committed",
+    "year_label": "2027–",
+    "area_ha_published": 570,
+    "area_ha_traced": 555,
+    "source_url": "https://isomer-user-content.by.gov.sg/467/97816125-4701-46fc-9a3d-55c624ff8038/PW%20profile%20for%20PR%20(16%20Nov%202026).png | https://isomer-user-content.by.gov.sg/467/6482ed21-709c-4030-b2ee-220da987d97b/Image%20in%20media%20release.jpg | https://www.ura.gov.sg/news/media/pr26-50/",
+    "confidence": "medium",
+    "note": "Official illustration is marked 'not drawn to scale'; outline built from its shape plus the release's stated ~7 km E–W, up to 1 km N–S, >=130 m offshore. Not the final land profile."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.8788,
+       1.2772
+      ],
+      [
+       103.9386,
+       1.2982
+      ],
+      [
+       103.9388,
+       1.3057
+      ],
+      [
+       103.9344,
+       1.3039
+      ],
+      [
+       103.9287,
+       1.3025
+      ],
+      [
+       103.9202,
+       1.3005
+      ],
+      [
+       103.9127,
+       1.2979
+      ],
+      [
+       103.9057,
+       1.2965
+      ],
+      [
+       103.901,
+       1.2945
+      ],
+      [
+       103.896,
+       1.2928
+      ],
+      [
+       103.8788,
+       1.2772
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "LI_PW2",
+    "name": "Long Island preparatory works – Phase 2 (PW-East)",
+    "project": "Long Island (East Coast)",
+    "phase": "Preparatory works Phase 2, east of Bedok Jetty",
+    "status": "committed",
+    "year_label": "after SEA Games 2029 (2030–)",
+    "area_ha_published": 155,
+    "area_ha_traced": 157,
+    "source_url": "https://isomer-user-content.by.gov.sg/467/97816125-4701-46fc-9a3d-55c624ff8038/PW%20profile%20for%20PR%20(16%20Nov%202026).png | https://isomer-user-content.by.gov.sg/467/6482ed21-709c-4030-b2ee-220da987d97b/Image%20in%20media%20release.jpg | https://www.ura.gov.sg/news/media/pr26-50/",
+    "confidence": "medium",
+    "note": "Official illustration is not to scale; box placed east of Bedok Jetty per the map and sized to the stated ~155 ha. Start date to be announced."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.9443,
+       1.3078
+      ],
+      [
+       103.9447,
+       1.3003
+      ],
+      [
+       103.9622,
+       1.3048
+      ],
+      [
+       103.9621,
+       1.312
+      ],
+      [
+       103.9585,
+       1.311
+      ],
+      [
+       103.952,
+       1.3093
+      ],
+      [
+       103.9443,
+       1.3078
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TK_POLDER",
+    "name": "Pulau Tekong polder",
+    "project": "Pulau Tekong",
+    "phase": "NW Tekong polder (below-sea-level reclamation with 10 km dike)",
+    "status": "completed",
+    "year_label": "2016–2025 (main works done Sep 2025)",
+    "area_ha_published": 800,
+    "area_ha_traced": 796,
+    "source_url": "https://wildshores.blogspot.com/2025/09/800ha-reclaimed-at-pulau-tekong-using.html (CNA graphic, map: Rafa Estrada, Sep 2025) | https://www.pub.gov.sg/-/media/PUB/Resources/Press-Releases/2025/08-Sep-2025/Media-Factsheet---Constructing-Singapores-first-Polder.pdf",
+    "confidence": "medium",
+    "note": "Traced from CNA satellite graphic; matches the plate's NW Tekong lobe (plate already includes this land). Includes the ~116 ha stormwater pond. HDB/PUB factsheets have no map."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       104.01064,
+       1.41828
+      ],
+      [
+       104.01165,
+       1.41356
+      ],
+      [
+       104.01535,
+       1.4107
+      ],
+      [
+       104.02293,
+       1.40985
+      ],
+      [
+       104.02884,
+       1.41188
+      ],
+      [
+       104.03052,
+       1.41575
+      ],
+      [
+       104.03136,
+       1.42081
+      ],
+      [
+       104.0322,
+       1.42418
+      ],
+      [
+       104.03557,
+       1.42586
+      ],
+      [
+       104.03978,
+       1.42789
+      ],
+      [
+       104.044,
+       1.42957
+      ],
+      [
+       104.04821,
+       1.43024
+      ],
+      [
+       104.05242,
+       1.42974
+      ],
+      [
+       104.05444,
+       1.43142
+      ],
+      [
+       104.05326,
+       1.43395
+      ],
+      [
+       104.04905,
+       1.43597
+      ],
+      [
+       104.044,
+       1.438
+      ],
+      [
+       104.03894,
+       1.43934
+      ],
+      [
+       104.0322,
+       1.43816
+      ],
+      [
+       104.02546,
+       1.43597
+      ],
+      [
+       104.01906,
+       1.4326
+      ],
+      [
+       104.014,
+       1.42872
+      ],
+      [
+       104.01114,
+       1.42418
+      ],
+      [
+       104.01064,
+       1.41828
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "TK_SOUTH",
+    "name": "Southern Pulau Tekong reclamation",
+    "project": "Pulau Tekong",
+    "phase": "Southern Tekong reclamation ('Being reclaimed (2026)' working area)",
+    "status": "committed",
+    "year_label": "2026–2030s",
+    "area_ha_published": null,
+    "area_ha_traced": 2499,
+    "source_url": "https://www.mpa.gov.sg/api/media/67187768-5d11-478c-9437-a01c527cd653/pn26-96.pdf (chartlet p.17) | https://www.pmo.gov.sg/newsroom/ndr2026/",
+    "confidence": "high",
+    "note": "Traced from MPA Port Marine Notice 96/2026 chartlet (WGS84, 1:75,000) between the charted south coast and the inner black reclamation line. NDR 2026 published no map; PM said ~500 ha of the further southern reclamation remains for civilian use after SAF needs. Works footprint, not necessarily final profile; some may already be filled. Plate already includes this outline."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       104.08347,
+       1.40856
+      ],
+      [
+       104.08005,
+       1.40169
+      ],
+      [
+       104.07662,
+       1.39525
+      ],
+      [
+       104.07406,
+       1.39268
+      ],
+      [
+       104.06806,
+       1.39096
+      ],
+      [
+       104.06293,
+       1.3895
+      ],
+      [
+       104.05608,
+       1.3871
+      ],
+      [
+       104.04923,
+       1.38195
+      ],
+      [
+       104.04709,
+       1.3871
+      ],
+      [
+       104.04367,
+       1.39225
+      ],
+      [
+       104.04067,
+       1.39568
+      ],
+      [
+       104.03768,
+       1.39783
+      ],
+      [
+       104.0364,
+       1.40255
+      ],
+      [
+       104.03297,
+       1.40513
+      ],
+      [
+       104.02912,
+       1.40788
+      ],
+      [
+       104.02655,
+       1.41011
+      ],
+      [
+       104.02184,
+       1.40942
+      ],
+      [
+       104.01671,
+       1.40942
+      ],
+      [
+       104.01286,
+       1.41071
+      ],
+      [
+       104.01457,
+       1.40084
+      ],
+      [
+       104.01671,
+       1.39311
+      ],
+      [
+       104.02356,
+       1.38667
+      ],
+      [
+       104.03383,
+       1.37782
+      ],
+      [
+       104.04667,
+       1.36666
+      ],
+      [
+       104.06207,
+       1.35344
+      ],
+      [
+       104.07149,
+       1.34571
+      ],
+      [
+       104.08193,
+       1.33747
+      ],
+      [
+       104.08364,
+       1.33884
+      ],
+      [
+       104.0809,
+       1.34331
+      ],
+      [
+       104.07662,
+       1.34975
+      ],
+      [
+       104.07474,
+       1.35791
+      ],
+      [
+       104.07491,
+       1.36563
+      ],
+      [
+       104.07705,
+       1.3725
+      ],
+      [
+       104.08176,
+       1.38109
+      ],
+      [
+       104.08561,
+       1.38796
+      ],
+      [
+       104.08775,
+       1.39568
+      ],
+      [
+       104.08818,
+       1.40169
+      ],
+      [
+       104.08604,
+       1.40642
+      ],
+      [
+       104.08347,
+       1.40856
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "WI",
+    "name": "Western Island (merged Semakau–Bukom–Sudong)",
+    "project": "Western Island",
+    "phase": "Merger of Semakau, Bukom, Sudong (+ possibly Hantu, Jong, Sebarok)",
+    "status": "study",
+    "year_label": "2030s–2070s (timeline not determined)",
+    "area_ha_published": null,
+    "area_ha_traced": 2884,
+    "source_url": "https://www.pmo.gov.sg/newsroom/ndr2026/ | https://mothership.sg/2026/08/western-islands-merge/ | https://theonlinecitizen.com/2026/08/23/singapore-to-merge-semakau-bukom-and-pulau-sudong-into-new-western-island",
+    "confidence": "low",
+    "note": "No published map or area. Rough envelope around the named islands; Hantu/Jong/Sebarok included per a rally video described by The Online Citizen. Pawai/Senang excluded. MND (8 Sep 2026): reclamation profile not determined."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.7068,
+       1.2045
+      ],
+      [
+       103.707,
+       1.2032
+      ],
+      [
+       103.7265,
+       1.2018
+      ],
+      [
+       103.739,
+       1.2022
+      ],
+      [
+       103.75,
+       1.199
+      ],
+      [
+       103.76,
+       1.1945
+      ],
+      [
+       103.766,
+       1.1882
+      ],
+      [
+       103.77,
+       1.1878
+      ],
+      [
+       103.776,
+       1.1925
+      ],
+      [
+       103.7818,
+       1.2
+      ],
+      [
+       103.793,
+       1.1995
+      ],
+      [
+       103.8005,
+       1.2
+      ],
+      [
+       103.802,
+       1.2015
+      ],
+      [
+       103.792,
+       1.2115
+      ],
+      [
+       103.7855,
+       1.217
+      ],
+      [
+       103.7805,
+       1.224
+      ],
+      [
+       103.7785,
+       1.23
+      ],
+      [
+       103.7718,
+       1.2352
+      ],
+      [
+       103.765,
+       1.2396
+      ],
+      [
+       103.7595,
+       1.2404
+      ],
+      [
+       103.746,
+       1.2374
+      ],
+      [
+       103.7396,
+       1.234
+      ],
+      [
+       103.738,
+       1.22
+      ],
+      [
+       103.73,
+       1.2122
+      ],
+      [
+       103.721,
+       1.214
+      ],
+      [
+       103.7105,
+       1.2107
+      ],
+      [
+       103.7068,
+       1.2045
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

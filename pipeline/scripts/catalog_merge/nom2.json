@@ -1,0 +1,137 @@
+{
+ "sgh_bowyer_block": [],
+ "sgh_bowyer_block2": [
+  {
+   "name": "College of Medicine Building",
+   "display": "College of Medicine Building, 16, College Road, Singapore General Hospital, HarbourFront, ",
+   "lat": 1.2804619,
+   "lon": 103.8337788,
+   "cls": "building/office",
+   "osm": "way/172092367"
+  },
+  {
+   "name": "Ministry of Health",
+   "display": "Ministry of Health, 16, College Road, Singapore General Hospital, HarbourFront, Bukit Mera",
+   "lat": 1.2803025,
+   "lon": 103.8338464,
+   "cls": "office/government",
+   "osm": "node/7233640361"
+  },
+  {
+   "name": "Singapore Dental Council",
+   "display": "Singapore Dental Council, 16, College Road, Singapore General Hospital, HarbourFront, Buki",
+   "lat": 1.2805675,
+   "lon": 103.8339924,
+   "cls": "office/government",
+   "osm": "node/7233640357"
+  }
+ ],
+ "former_ford_factory": [],
+ "changi_chapel_museum": [
+  {
+   "name": "Changi Chapel Museum",
+   "display": "Changi Chapel Museum, Upper Changi Road North, Changi, Pasir Ris, East Region, Singapore, ",
+   "lat": 1.3622753,
+   "lon": 103.973266,
+   "cls": "highway/bus_stop",
+   "osm": "node/410481758"
+  },
+  {
+   "name": "Opposite Changi Chapel Museum",
+   "display": "Opposite Changi Chapel Museum, Upper Changi Road North, Loyang East, Pasir Ris, East Regio",
+   "lat": 1.3627082,
+   "lon": 103.9737525,
+   "cls": "highway/bus_stop",
+   "osm": "node/410481775"
+  }
+ ],
+ "jurong_hill_lookout_tower": [
+  {
+   "name": "Jurong Hill Park",
+   "display": "Jurong Hill Park, West Region, Singapore",
+   "lat": 1.3178274,
+   "lon": 103.7085494,
+   "cls": "leisure/park",
+   "osm": "way/44638522"
+  }
+ ],
+ "sisters_islands": [],
+ "tuas_desalination": [],
+ "tuas_desalination2": [],
+ "jurong_rock_caverns": [],
+ "tuas_west_extension": [
+  {
+   "name": "Tuas Link",
+   "display": "Tuas Link, 20, Tuas West Drive, Tuas Promenade, Tuas, Singapore, 638404, Singapore",
+   "lat": 1.3402939,
+   "lon": 103.6367718,
+   "cls": "railway/station",
+   "osm": "node/1547550796"
+  },
+  {
+   "name": "Tuas Link",
+   "display": "Tuas Link, 20, Tuas West Drive, Tuas Promenade, Tuas, Singapore, 638404, Singapore",
+   "lat": 1.3403292,
+   "lon": 103.6367125,
+   "cls": "railway/stop",
+   "osm": "node/7684326259"
+  }
+ ],
+ "st_josephs_church_victoria_st": [
+  {
+   "name": "St Joseph's Church (Bukit Timah)",
+   "display": "St Joseph's Church (Bukit Timah), 620, Upper Bukit Timah Road, Dairy Farm, Bukit Panjang, ",
+   "lat": 1.3681542,
+   "lon": 103.7672671,
+   "cls": "amenity/place_of_worship",
+   "osm": "way/391076306"
+  },
+  {
+   "name": "St Joseph's Church (Bukit Timah)",
+   "display": "St Joseph's Church (Bukit Timah), Chestnut Drive, Dairy Farm, Bukit Panjang, West Region, ",
+   "lat": 1.3679668,
+   "lon": 103.7669937,
+   "cls": "amenity/place_of_worship",
+   "osm": "way/694015203"
+  },
+  {
+   "name": "Saint Joseph's Church",
+   "display": "Saint Joseph's Church, Victoria Street, Victoria, Rochor, Central Region, Singapore, 18802",
+   "lat": 1.2977082,
+   "lon": 103.8532023,
+   "cls": "highway/bus_stop",
+   "osm": "node/1855321025"
+  }
+ ],
+ "upper_seletar_rocket_tower": [],
+ "tanjong_pagar_terminal": [],
+ "changi_prison": [
+  {
+   "name": "Changi Prison Complex",
+   "display": "Changi Prison Complex, Upper Changi Road North, Changi, Pasir Ris, East Region, Singapore,",
+   "lat": 1.3574745,
+   "lon": 103.9724507,
+   "cls": "amenity/prison",
+   "osm": "way/42063719"
+  }
+ ],
+ "sungei_road_market": [],
+ "escape_theme_park": [
+  {
+   "name": "Downtown East",
+   "display": "Downtown East, 1, Pasir Ris Close, Pasir Ris Park, Pasir Ris, East Region, Singapore, 5195",
+   "lat": 1.3773302,
+   "lon": 103.9546654,
+   "cls": "shop/mall",
+   "osm": "way/173235510"
+  },
+  {
+   "name": "Downtown East",
+   "display": "Downtown East, Pasir Ris Drive 3, Pasir Ris Park, Pasir Ris, East Region, Singapore, 51949",
+   "lat": 1.3753745,
+   "lon": 103.9539237,
+   "cls": "highway/bus_stop",
+   "osm": "node/410469176"
+  }
+ ]
+}

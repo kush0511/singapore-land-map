@@ -1,0 +1,103 @@
+{
+ "items": 350,
+ "by_kind": {
+  "landmark": 206,
+  "project": 144
+ },
+ "by_status": {
+  "existing": 177,
+  "under_construction": 60,
+  "planned": 40,
+  "completed_recently": 28,
+  "announced": 25,
+  "demolished": 14,
+  "closed": 6
+ },
+ "by_category": {
+  "transport": 42,
+  "heritage": 37,
+  "nature": 35,
+  "infrastructure": 32,
+  "housing": 26,
+  "leisure": 19,
+  "culture": 17,
+  "religious": 15,
+  "mixed_use": 14,
+  "modern_icon": 13,
+  "cbd_tower": 13,
+  "sport": 12,
+  "residential_icon": 12,
+  "landmark": 12,
+  "hotel_retail": 10,
+  "district": 10,
+  "health": 9,
+  "education": 7,
+  "civic": 5,
+  "airport": 5,
+  "reclamation": 4,
+  "port": 1
+ },
+ "merged": [
+  [
+   "bird_paradise",
+   "bird_paradise"
+  ],
+  [
+   "rainforest_wild_adventure",
+   "rainforest_wild"
+  ],
+  [
+   "singapore_art_museum_bras_basah",
+   "singapore_art_museum_old"
+  ],
+  [
+   "singapore_oceanarium",
+   "singapore_oceanarium"
+  ],
+  [
+   "tuas_nexus",
+   "tuas_nexus"
+  ],
+  [
+   "golden_mile_singapore",
+   "golden_mile_complex"
+  ],
+  [
+   "jurong_lake_gardens_chinese_japanese",
+   "chinese_japanese_gardens"
+  ],
+  [
+   "tuas_port",
+   "tuas_port"
+  ]
+ ],
+ "timeline_rows": 320,
+ "added_events": 67,
+ "orig_rows": 253,
+ "orig_rows_with_links": 241,
+ "before_rows_resolving": 57,
+ "before_tokens": 290,
+ "before_tokens_resolving": 60,
+ "after_orig_rows_with_item": 202,
+ "orig_pinned": 231,
+ "orig_national": 22,
+ "fuzzy_added": [
+  [
+   "2015_botanic_gardens_inscribed_as_unesco_world_heritage",
+   "botanic_gardens_bandstand",
+   382,
+   [
+    "botanic"
+   ]
+  ],
+  [
+   "2020_pearl_bank_apartments_demolished",
+   "one_pearl_bank",
+   192,
+   [
+    "bank",
+    "pearl"
+   ]
+  ]
+ ]
+}

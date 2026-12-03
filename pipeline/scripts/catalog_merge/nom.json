@@ -1,0 +1,816 @@
+{
+ "nus_university_cultural_centre": [
+  {
+   "name": "University Cultural Centre",
+   "display": "University Cultural Centre, Kent Ridge Crescent, National University of Singapore, one-nor",
+   "lat": 1.3017612,
+   "lon": 103.7722967,
+   "cls": "building/yes",
+   "osm": "way/54583930"
+  }
+ ],
+ "sgh_bowyer_block": [],
+ "masjid_jamae": [
+  {
+   "name": "Masjid Jamae (Chulia)",
+   "display": "Masjid Jamae (Chulia), 218, South Bridge Road, Chinatown, Tanjong Pagar, Outram, Central R",
+   "lat": 1.2831657,
+   "lon": 103.8454089,
+   "cls": "amenity/place_of_worship",
+   "osm": "way/508994096"
+  }
+ ],
+ "st_josephs_church_victoria_st": [
+  {
+   "name": "Saint Joseph's Church",
+   "display": "Saint Joseph's Church, Victoria Street, Victoria, Rochor, Central Region, Singapore, 18802",
+   "lat": 1.2977082,
+   "lon": 103.8532023,
+   "cls": "highway/bus_stop",
+   "osm": "node/1855321025"
+  }
+ ],
+ "sri_srinivasa_perumal": [
+  {
+   "name": "Sri Srinivasa Perumal Temple",
+   "display": "Sri Srinivasa Perumal Temple, 397, Crawford, Kallang, Central Region, Singapore, 218123, S",
+   "lat": 1.3134884,
+   "lon": 103.8560189,
+   "cls": "landuse/religious",
+   "osm": "way/686747406"
+  },
+  {
+   "name": "Sri Srinivasa Perumal Temple",
+   "display": "Sri Srinivasa Perumal Temple, Serangoon Road, Lavender, Crawford, Kallang, Central Region,",
+   "lat": 1.3135534,
+   "lon": 103.8564356,
+   "cls": "amenity/place_of_worship",
+   "osm": "way/481614952"
+  }
+ ],
+ "capitol_singapore": [
+  {
+   "name": "Capitol Theatre",
+   "display": "Capitol Theatre, Flag Road, City Hall, Civic District, Downtown Core, Central Region, Sing",
+   "lat": 1.2935077,
+   "lon": 103.8511698,
+   "cls": "amenity/theatre",
+   "osm": "way/103110147"
+  }
+ ],
+ "cenotaph": [
+  {
+   "name": "The Cenotaph",
+   "display": "The Cenotaph, Connaught Drive, City Hall, Civic District, Downtown Core, Central Region, S",
+   "lat": 1.2902811,
+   "lon": 103.8538166,
+   "cls": "building/yes",
+   "osm": "way/256153714"
+  }
+ ],
+ "former_ford_factory": [],
+ "changi_chapel_museum": [],
+ "east_coast_park": [
+  {
+   "name": "Bedok Jetty",
+   "display": "Bedok Jetty, Bayshore, Bedok South, Bedok, East Region, Singapore, 469991, Singapore",
+   "lat": 1.3076239,
+   "lon": 103.9413591,
+   "cls": "highway/footway",
+   "osm": "way/174718033"
+  },
+  {
+   "name": "Bedok Jetty",
+   "display": "Bedok Jetty, Bedok South, Singapore, 469991, Singapore",
+   "lat": 1.306396,
+   "lon": 103.9418179,
+   "cls": "highway/footway",
+   "osm": "way/693944486"
+  },
+  {
+   "name": "Bedok Jetty",
+   "display": "Bedok Jetty, Bedok South, Singapore, 469861, Singapore",
+   "lat": 1.3053536,
+   "lon": 103.9424659,
+   "cls": "highway/cycleway",
+   "osm": "way/693944489"
+  }
+ ],
+ "punggol_waterway_park": [
+  {
+   "name": "Punggol Waterway Park",
+   "display": "Punggol Waterway Park, Punggol, North-east Region, Singapore",
+   "lat": 1.4094143,
+   "lon": 103.907462,
+   "cls": "leisure/park",
+   "osm": "way/180909686"
+  },
+  {
+   "name": "Punggol Waterway Park",
+   "display": "Punggol Waterway Park, Punggol Town Centre, Punggol, North-east Region, Singapore, 823313,",
+   "lat": 1.4117192,
+   "lon": 103.9021044,
+   "cls": "highway/cycleway",
+   "osm": "way/381783544"
+  },
+  {
+   "name": "Punggol Waterway Park",
+   "display": "Punggol Waterway Park, Punggol Town Centre, Punggol, North-east Region, Singapore, 828851,",
+   "lat": 1.4114906,
+   "lon": 103.904057,
+   "cls": "highway/cycleway",
+   "osm": "way/1098187966"
+  }
+ ],
+ "seletar_airport": [
+  {
+   "name": "Seletar Airport",
+   "display": "Seletar Airport, West Camp Road, Seletar, North-east Region, Singapore, 797695, Singapore",
+   "lat": 1.4175228,
+   "lon": 103.8683294,
+   "cls": "aeroway/aerodrome",
+   "osm": "way/381760619"
+  },
+  {
+   "name": "Seletar Airport",
+   "display": "Seletar Airport, Seletar Aerospace Avenue, Seletar, North-east Region, Singapore, 797400, ",
+   "lat": 1.4139582,
+   "lon": 103.8729871,
+   "cls": "highway/bus_stop",
+   "osm": "node/8927005091"
+  }
+ ],
+ "jurong_hill_lookout_tower": [],
+ "upper_seletar_rocket_tower": [
+  {
+   "name": "Upper Seletar Reservoir Park",
+   "display": "Upper Seletar Reservoir Park, Central Water Catchment, North Region, Singapore",
+   "lat": 1.4013903,
+   "lon": 103.8075857,
+   "cls": "leisure/park",
+   "osm": "relation/11288870"
+  }
+ ],
+ "escape_theme_park": [
+  {
+   "name": "Wild Wild Wet",
+   "display": "Wild Wild Wet, 1, Pasir Ris Close, Pasir Ris Park, Pasir Ris, East Region, Singapore, 5195",
+   "lat": 1.378094,
+   "lon": 103.9544137,
+   "cls": "leisure/water_park",
+   "osm": "way/262978973"
+  }
+ ],
+ "sisters_islands": [],
+ "lazarus_island": [
+  {
+   "name": "Lazarus Island",
+   "display": "Lazarus Island, Central Region, Singapore",
+   "lat": 1.2221928,
+   "lon": 103.8552986,
+   "cls": "place/islet",
+   "osm": "relation/15676297"
+  }
+ ],
+ "bukit_chandu": [
+  {
+   "name": "Reflections at Bukit Chandu",
+   "display": "Reflections at Bukit Chandu, Pepys Road, Kent Ridge, Queenstown, Central Region, Singapore",
+   "lat": 1.2794721,
+   "lon": 103.7940834,
+   "cls": "tourism/museum",
+   "osm": "node/5829461647"
+  },
+  {
+   "name": "Reflections at Bukit Chandu",
+   "display": "Reflections at Bukit Chandu, Island View, Queenstown, Central Region, Singapore, 118996, S",
+   "lat": 1.2791764,
+   "lon": 103.7940554,
+   "cls": "information/board",
+   "osm": "node/10657557736"
+  }
+ ],
+ "labrador_battery": [
+  {
+   "name": "Labrador Nature Reserve",
+   "display": "Labrador Nature Reserve, Bukit Merah, Central Region, Singapore",
+   "lat": 1.2661508,
+   "lon": 103.802741,
+   "cls": "leisure/park",
+   "osm": "relation/15727863"
+  }
+ ],
+ "changi_beach_park": [
+  {
+   "name": "Changi Beach Park",
+   "display": "Changi Beach Park, Changi Village, East Region, Singapore, 498991, Singapore",
+   "lat": 1.3911999,
+   "lon": 103.9915419,
+   "cls": "leisure/park",
+   "osm": "way/174717944"
+  },
+  {
+   "name": "Changi Beach Park",
+   "display": "Changi Beach Park, Changi Village, East Region, Singapore, 499676, Singapore",
+   "lat": 1.3811505,
+   "lon": 104.0024972,
+   "cls": "leisure/park",
+   "osm": "way/174717943"
+  },
+  {
+   "name": "Changi Beach Park",
+   "display": "Changi Beach Park, Changi, Changi Village, East Region, Singapore, 498985, Singapore",
+   "lat": 1.3900428,
+   "lon": 103.995538,
+   "cls": "highway/cycleway",
+   "osm": "way/42064048"
+  }
+ ],
+ "jurong_lake_gardens": [
+  {
+   "name": "Jurong Lake Gardens",
+   "display": "Jurong Lake Gardens, Singapore",
+   "lat": 1.3345561,
+   "lon": 103.7272711,
+   "cls": "leisure/park",
+   "osm": "relation/21024553"
+  },
+  {
+   "name": "Jurong Lake Gardens",
+   "display": "Jurong Lake Gardens, Lakeside (leisure), Jurong East, West Region, Singapore, 600353, Sing",
+   "lat": 1.343515,
+   "lon": 103.7289953,
+   "cls": "highway/construction",
+   "osm": "way/1086399802"
+  },
+  {
+   "name": "Jurong Lake Gardens",
+   "display": "Jurong Lake Gardens, Lakeside (leisure), Jurong East, West Region, Singapore, 600353, Sing",
+   "lat": 1.3436145,
+   "lon": 103.7299877,
+   "cls": "highway/cycleway",
+   "osm": "way/445470550"
+  }
+ ],
+ "singapore_discovery_centre": [
+  {
+   "name": "Singapore Discovery Centre",
+   "display": "Singapore Discovery Centre, 510, Upper Jurong Road, SAFTI, Jurong West, West Region, Singa",
+   "lat": 1.3326903,
+   "lon": 103.6789748,
+   "cls": "tourism/museum",
+   "osm": "way/238927124"
+  }
+ ],
+ "ns_square": [
+  {
+   "name": "NS Square",
+   "display": "NS Square, Downtown Core, Central Region, Singapore",
+   "lat": 1.2886027,
+   "lon": 103.8588439,
+   "cls": "landuse/construction",
+   "osm": "way/1221351351"
+  },
+  {
+   "name": "NS Square",
+   "display": "NS Square, Raffles Avenue, Marina Centre, Civic District, Downtown Core, Central Region, S",
+   "lat": 1.2886224,
+   "lon": 103.8595295,
+   "cls": "building/construction",
+   "osm": "way/1492514975"
+  }
+ ],
+ "haji_lane_kampong_glam": [
+  {
+   "name": "Haji Lane",
+   "display": "Haji Lane, Kampong Glam, Little India, Rochor, Central Region, Singapore, 189248, Singapor",
+   "lat": 1.3012268,
+   "lon": 103.8587337,
+   "cls": "highway/living_street",
+   "osm": "way/32489943"
+  },
+  {
+   "name": "Haji Lane",
+   "display": "Haji Lane, Kampong Glam, Little India, Rochor, Central Region, Singapore, 189204, Singapor",
+   "lat": 1.3003978,
+   "lon": 103.8593863,
+   "cls": "highway/living_street",
+   "osm": "way/833775677"
+  },
+  {
+   "name": "Haji lane",
+   "display": "Haji lane, 75, Haji Lane, Kampong Glam, Little India, Rochor, Central Region, Singapore, 1",
+   "lat": 1.3015475,
+   "lon": 103.858471,
+   "cls": "tourism/attraction",
+   "osm": "node/6912346185"
+  }
+ ],
+ "tekka_centre": [
+  {
+   "name": "Tekka Centre",
+   "display": "Tekka Centre, 665, Buffalo Road, Farrer Park, Little India, Rochor, Central Region, Singap",
+   "lat": 1.3061912,
+   "lon": 103.8506146,
+   "cls": "shop/mall",
+   "osm": "way/47198835"
+  },
+  {
+   "name": "Tekka Centre",
+   "display": "Tekka Centre, Serangoon Road, Farrer Park, Little India, Rochor, Central Region, Singapore",
+   "lat": 1.305589,
+   "lon": 103.8511242,
+   "cls": "highway/bus_stop",
+   "osm": "node/1373756932"
+  }
+ ],
+ "chinatown_complex": [
+  {
+   "name": "Chinatown Complex",
+   "display": "Chinatown Complex, 335, Smith Street, Chinatown, Tanjong Pagar, Outram, Central Region, Si",
+   "lat": 1.2822688,
+   "lon": 103.8431494,
+   "cls": "building/commercial",
+   "osm": "way/47298646"
+  }
+ ],
+ "ngee_ann_city": [
+  {
+   "name": "Ngee Ann City",
+   "display": "Ngee Ann City, 391, Orchard Road, Boulevard, Orchard, Central Region, Singapore, 238872, S",
+   "lat": 1.302617,
+   "lon": 103.8345284,
+   "cls": "shop/mall",
+   "osm": "way/46515799"
+  },
+  {
+   "name": "UOB",
+   "display": "UOB, 391, Orchard Road, Boulevard, Orchard, Central Region, Singapore, 238872, Singapore",
+   "lat": 1.3027929,
+   "lon": 103.8351252,
+   "cls": "amenity/atm",
+   "osm": "node/4869133630"
+  }
+ ],
+ "marina_bay_cruise_centre": [
+  {
+   "name": "Marina Bay Cruise Centre",
+   "display": "Marina Bay Cruise Centre, 61, Marina Coastal Drive, Straits View, Central Region, Singapor",
+   "lat": 1.2663024,
+   "lon": 103.8604558,
+   "cls": "amenity/ferry_terminal",
+   "osm": "way/510913018"
+  },
+  {
+   "name": "Marina Bay Cruise Centre",
+   "display": "Marina Bay Cruise Centre, 61, Marina Coastal Drive, Straits View, Central Region, Singapor",
+   "lat": 1.2662774,
+   "lon": 103.860441,
+   "cls": "amenity/taxi",
+   "osm": "node/3800199476"
+  },
+  {
+   "name": "Marina Bay Cruise Centre",
+   "display": "Marina Bay Cruise Centre, 61, Marina Coastal Drive, Straits View, Central Region, Singapor",
+   "lat": 1.2670131,
+   "lon": 103.8595933,
+   "cls": "highway/bus_stop",
+   "osm": "node/1907922922"
+  }
+ ],
+ "river_wonders": [
+  {
+   "name": "River Wonders",
+   "display": "River Wonders, 80, Mandai Lake Road, Central Water Catchment, Mandai Nature Precinct, Cent",
+   "lat": 1.4020189,
+   "lon": 103.7916048,
+   "cls": "tourism/zoo",
+   "osm": "way/262885929"
+  }
+ ],
+ "dairy_farm_nature_park": [
+  {
+   "name": "Dairy Farm Nature Park",
+   "display": "Dairy Farm Nature Park, 100, Singapore, 679058, Singapore",
+   "lat": 1.3592728,
+   "lon": 103.7707454,
+   "cls": "leisure/park",
+   "osm": "relation/11124482"
+  },
+  {
+   "name": "Dairy Farm Nature Park",
+   "display": "Dairy Farm Nature Park, Nature Reserve, Bukit Panjang, West Region, Singapore, 679058, Sin",
+   "lat": 1.3613709,
+   "lon": 103.7723726,
+   "cls": "highway/cycleway",
+   "osm": "way/737514102"
+  },
+  {
+   "name": "Dairy Farm Nature Park",
+   "display": "Dairy Farm Nature Park, Nature Reserve, Bukit Panjang, West Region, Singapore, 679056, Sin",
+   "lat": 1.3625021,
+   "lon": 103.7781799,
+   "cls": "highway/cycleway",
+   "osm": "way/493862158"
+  }
+ ],
+ "bishan_amk_park": [
+  {
+   "name": "Bishan-Ang Mo Kio Park",
+   "display": "Bishan-Ang Mo Kio Park, Central Region, Singapore, 569983, Singapore",
+   "lat": 1.3652468,
+   "lon": 103.836372,
+   "cls": "leisure/park",
+   "osm": "way/37408875"
+  },
+  {
+   "name": "Bishan-Ang Mo Kio Park",
+   "display": "Bishan-Ang Mo Kio Park, Central Region, Singapore",
+   "lat": 1.3605905,
+   "lon": 103.8488032,
+   "cls": "leisure/park",
+   "osm": "way/37408625"
+  }
+ ],
+ "coney_island": [
+  {
+   "name": "Coney Island Park",
+   "display": "Coney Island Park, North-east Region, Singapore, 519465, Singapore",
+   "lat": 1.4094184,
+   "lon": 103.92147,
+   "cls": "leisure/park",
+   "osm": "relation/5576265"
+  },
+  {
+   "name": "Coney Island Park",
+   "display": "Coney Island Park, Coney Island, Punggol, North-east Region, Singapore, 829856, Singapore",
+   "lat": 1.4123149,
+   "lon": 103.9188993,
+   "cls": "highway/track",
+   "osm": "way/375638851"
+  },
+  {
+   "name": "Coney Island Park",
+   "display": "Coney Island Park, Coney Island, Punggol, North-east Region, Singapore, 519465, Singapore",
+   "lat": 1.4076599,
+   "lon": 103.9249427,
+   "cls": "highway/track",
+   "osm": "way/180909711"
+  }
+ ],
+ "kranji_marshes": [
+  {
+   "name": "Kranji Marshes",
+   "display": "Kranji Marshes, North Region, Singapore, 718814, Singapore",
+   "lat": 1.4191854,
+   "lon": 103.7301124,
+   "cls": "leisure/nature_reserve",
+   "osm": "relation/5937968"
+  }
+ ],
+ "thomson_nature_park": [
+  {
+   "name": "Thomson Nature Park",
+   "display": "Thomson Nature Park, North-east Region, Singapore",
+   "lat": 1.383102,
+   "lon": 103.8222913,
+   "cls": "leisure/park",
+   "osm": "relation/10732246"
+  }
+ ],
+ "windsor_nature_park": [
+  {
+   "name": "Windsor Nature Park",
+   "display": "Windsor Nature Park, Central Region, Singapore",
+   "lat": 1.3566185,
+   "lon": 103.8211781,
+   "cls": "leisure/park",
+   "osm": "relation/13480855"
+  }
+ ],
+ "chestnut_nature_park": [
+  {
+   "name": "Chestnut Nature Park",
+   "display": "Chestnut Nature Park, North Region, Singapore",
+   "lat": 1.3773017,
+   "lon": 103.780469,
+   "cls": "leisure/park",
+   "osm": "way/410983411"
+  },
+  {
+   "name": "Chestnut Nature Park",
+   "display": "Chestnut Nature Park, Car Park to Chestnut South Connector, Central Water Catchment, North",
+   "lat": 1.3717121,
+   "lon": 103.7797891,
+   "cls": "information/map",
+   "osm": "node/7017333007"
+  }
+ ],
+ "rifle_range_nature_park": [
+  {
+   "name": "Rifle Range Nature Park",
+   "display": "Rifle Range Nature Park, 126, Central Region, Singapore",
+   "lat": 1.3464074,
+   "lon": 103.784707,
+   "cls": "leisure/nature_reserve",
+   "osm": "relation/11109652"
+  }
+ ],
+ "bidadari_park": [
+  {
+   "name": "Bidadari Park",
+   "display": "Bidadari Park, Toa Payoh, Central Region, Singapore",
+   "lat": 1.3399319,
+   "lon": 103.8742783,
+   "cls": "natural/wood",
+   "osm": "relation/20198491"
+  },
+  {
+   "name": "Bidadari Park",
+   "display": "Bidadari Park, Bidadari, Toa Payoh, Central Region, Singapore, 363227, Singapore",
+   "lat": 1.3403118,
+   "lon": 103.8749607,
+   "cls": "highway/cycleway",
+   "osm": "way/1313434939"
+  }
+ ],
+ "tuas_desalination": [],
+ "changi_naval_base": [
+  {
+   "name": "Changi Naval Base",
+   "display": "Changi Naval Base, Singapore",
+   "lat": 1.3125581,
+   "lon": 104.0260924,
+   "cls": "landuse/military",
+   "osm": "way/119680913"
+  },
+  {
+   "name": "Changi Naval Base",
+   "display": "Changi Naval Base, On-Road Cycling Lane, Changi Bay, East Region, Singapore, 498794, Singa",
+   "lat": 1.3177236,
+   "lon": 104.0156302,
+   "cls": "highway/bus_stop",
+   "osm": "node/4817640789"
+  }
+ ],
+ "jurong_rock_caverns": [],
+ "paya_lebar_air_base": [
+  {
+   "name": "Paya Lebar Air Base",
+   "display": "Paya Lebar Air Base, Upper Serangoon Crescent, Hougang East, Hougang, North-east Region, S",
+   "lat": 1.3589171,
+   "lon": 103.9127941,
+   "cls": "aeroway/aerodrome",
+   "osm": "way/293116057"
+  },
+  {
+   "name": "Paya Lebar Air Base",
+   "display": "Paya Lebar Air Base, Airport Road, Paya Lebar, East Region, Singapore, 533844, Singapore",
+   "lat": 1.3448876,
+   "lon": 103.8992252,
+   "cls": "highway/bus_stop",
+   "osm": "node/410459276"
+  }
+ ],
+ "sentosa_express": [
+  {
+   "name": "Beach",
+   "display": "Beach, 50, Beach View, Sentosa, Southern Islands, Central Region, Singapore, 098604, Singa",
+   "lat": 1.2512942,
+   "lon": 103.8177659,
+   "cls": "railway/station",
+   "osm": "node/6589739733"
+  }
+ ],
+ "tuas_west_extension": [],
+ "sungei_road_market": [
+  {
+   "name": "Sungei Road",
+   "display": "Sungei Road, Little India, Rochor, Central Region, Singapore",
+   "lat": 1.305699,
+   "lon": 103.8566921,
+   "cls": "boundary/administrative",
+   "osm": "relation/19910104"
+  }
+ ],
+ "tanjong_pagar_terminal": [
+  {
+   "name": "Tanjong Pagar Terminal Avenue",
+   "display": "Tanjong Pagar Terminal Avenue, Greater Southern Waterfront, Bukit Merah, Central Region, S",
+   "lat": 1.2698421,
+   "lon": 103.8446279,
+   "cls": "highway/service",
+   "osm": "way/646962981"
+  },
+  {
+   "name": "Tanjong Pagar Terminal Avenue",
+   "display": "Tanjong Pagar Terminal Avenue, Greater Southern Waterfront, Bukit Merah, Central Region, S",
+   "lat": 1.2705688,
+   "lon": 103.845315,
+   "cls": "highway/service",
+   "osm": "way/75502670"
+  },
+  {
+   "name": "Tanjong Pagar Terminal Avenue",
+   "display": "Tanjong Pagar Terminal Avenue, Greater Southern Waterfront, Bukit Merah, Central Region, S",
+   "lat": 1.2711314,
+   "lon": 103.8460175,
+   "cls": "highway/service",
+   "osm": "way/646943984"
+  }
+ ],
+ "skywaters_residences": [
+  {
+   "name": "8 Shenton Way",
+   "display": "8 Shenton Way, Downtown Core, Central Region, Singapore",
+   "lat": 1.2758592,
+   "lon": 103.8472711,
+   "cls": "landuse/construction",
+   "osm": "way/626143179"
+  }
+ ],
+ "one_pearl_bank": [
+  {
+   "name": "One Pearl Bank",
+   "display": "One Pearl Bank, 1, Tanjong Pagar, Outram, Central Region, Singapore, 169016, Singapore",
+   "lat": 1.2829881,
+   "lon": 103.8398541,
+   "cls": "landuse/residential",
+   "osm": "way/295892200"
+  }
+ ],
+ "ioi_central_boulevard": [
+  {
+   "name": "IOI Central Boulevard Towers",
+   "display": "IOI Central Boulevard Towers, Civic District, Downtown Core, Central Region, Singapore, 01",
+   "lat": 1.2797808,
+   "lon": 103.8515092,
+   "cls": "landuse/commercial",
+   "osm": "way/593263118"
+  },
+  {
+   "name": "IOI Central Boulevard Towers",
+   "display": "IOI Central Boulevard Towers, 2, Central Boulevard, Central Subzone, Civic District, Downt",
+   "lat": 1.2797785,
+   "lon": 103.851472,
+   "cls": "building/office",
+   "osm": "way/1206694672"
+  }
+ ],
+ "wings_of_time": [
+  {
+   "name": "Wings of Time",
+   "display": "Wings of Time, Siloso Beach View, Sentosa, Fort Siloso, Southern Islands, Central Region, ",
+   "lat": 1.2507784,
+   "lon": 103.8167378,
+   "cls": "building/hut",
+   "osm": "way/116818158"
+  },
+  {
+   "name": "Wings of Time (Musical)",
+   "display": "Wings of Time (Musical), Siloso Beach Walk, Sentosa, Fort Siloso, Southern Islands, Centra",
+   "lat": 1.2512811,
+   "lon": 103.8170551,
+   "cls": "amenity/theatre",
+   "osm": "node/6418096891"
+  }
+ ],
+ "changi_prison": [
+  {
+   "name": "Changi Prison",
+   "display": "Changi Prison, Upper Changi Road North, Changi West, Changi, East Region, Singapore, 50700",
+   "lat": 1.3580306,
+   "lon": 103.9696924,
+   "cls": "highway/bus_stop",
+   "osm": "node/410481759"
+  },
+  {
+   "name": "Changi Prison Complex",
+   "display": "Changi Prison Complex, Upper Changi Road North, Changi West, Changi, East Region, Singapor",
+   "lat": 1.3574745,
+   "lon": 103.9724507,
+   "cls": "amenity/prison",
+   "osm": "way/42063719"
+  }
+ ],
+ "indian_heritage_centre": [
+  {
+   "name": "Indian Heritage Centre",
+   "display": "Indian Heritage Centre, 5, Campbell Lane, Little India, Rochor, Central Region, Singapore,",
+   "lat": 1.3056249,
+   "lon": 103.8523218,
+   "cls": "tourism/museum",
+   "osm": "way/176326997"
+  }
+ ],
+ "raffles_landing_site": [
+  {
+   "name": "Raffles' Landing Site",
+   "display": "Raffles' Landing Site, North Boat Quay, City Hall, Civic District, Downtown Core, Central ",
+   "lat": 1.2877192,
+   "lon": 103.8507866,
+   "cls": "historic/memorial",
+   "osm": "node/4601396854"
+  }
+ ],
+ "emerald_hill": [
+  {
+   "name": "Emerald Hill Road",
+   "display": "Emerald Hill Road, Emerald Hill, Orchard, Central Region, Singapore, 238898, Singapore",
+   "lat": 1.3016077,
+   "lon": 103.8391458,
+   "cls": "highway/pedestrian",
+   "osm": "way/41659829"
+  },
+  {
+   "name": "Emerald Hill Road",
+   "display": "Emerald Hill Road, Cairnhill, Newton, Central Region, Singapore, 229160, Singapore",
+   "lat": 1.3026381,
+   "lon": 103.8391941,
+   "cls": "highway/living_street",
+   "osm": "way/665472293"
+  },
+  {
+   "name": "Emerald Hill Road",
+   "display": "Emerald Hill Road, Cairnhill, Newton, Central Region, Singapore, 238851, Singapore",
+   "lat": 1.3020487,
+   "lon": 103.8391353,
+   "cls": "highway/living_street",
+   "osm": "way/665472295"
+  }
+ ],
+ "kong_meng_san": [
+  {
+   "name": "Kong Meng San Phor Kark See Monastery",
+   "display": "Kong Meng San Phor Kark See Monastery, Fulton Road, Upper Thomson, Sin Ming, Bishan, Centr",
+   "lat": 1.3613049,
+   "lon": 103.8362794,
+   "cls": "amenity/place_of_worship",
+   "osm": "way/117041958"
+  }
+ ],
+ "ntu_chinese_heritage_centre": [
+  {
+   "name": "Chinese Heritage Centre",
+   "display": "Chinese Heritage Centre, 12, Nanyang Drive, Murai, Western Water Catchment, West Region, S",
+   "lat": 1.3438036,
+   "lon": 103.6840014,
+   "cls": "tourism/museum",
+   "osm": "way/49968763"
+  }
+ ],
+ "sembawang_hot_spring": [
+  {
+   "name": "Sembawang Hot Spring Park",
+   "display": "Sembawang Hot Spring Park, Mandai, North Region, Singapore",
+   "lat": 1.4343717,
+   "lon": 103.8227961,
+   "cls": "leisure/park",
+   "osm": "way/764338520"
+  }
+ ],
+ "mustafa_centre": [
+  {
+   "name": "Mustafa Centre",
+   "display": "Mustafa Centre, 145, Syed Alwi Road, Lavender, Little India, Kallang, Central Region, Sing",
+   "lat": 1.3101174,
+   "lon": 103.8553229,
+   "cls": "shop/department_store",
+   "osm": "node/4419690490"
+  },
+  {
+   "name": "Mustafa Centre",
+   "display": "Mustafa Centre, 145, Syed Alwi Road, Lavender, Little India, Kallang, Central Region, Sing",
+   "lat": 1.3101243,
+   "lon": 103.8553164,
+   "cls": "shop/mall",
+   "osm": "way/47198841"
+  },
+  {
+   "name": "Mustafa Centre",
+   "display": "Mustafa Centre, 171, Syed Alwi Road, Lavender, Little India, Kallang, Central Region, Sing",
+   "lat": 1.3090727,
+   "lon": 103.8564991,
+   "cls": "shop/mall",
+   "osm": "way/178437069"
+  }
+ ],
+ "changi_budget_terminal": [
+  {
+   "name": "Changi Airport Terminal 4",
+   "display": "Changi Airport Terminal 4, 10, Airport Boulevard, Changi, Changi Business Park, East Regio",
+   "lat": 1.3388292,
+   "lon": 103.9839098,
+   "cls": "aeroway/terminal",
+   "osm": "way/409015814"
+  },
+  {
+   "name": "Changi Airport Terminal 4",
+   "display": "Changi Airport Terminal 4, T4 Way, Changi, Changi Business Park, East Region, Singapore, 8",
+   "lat": 1.3389902,
+   "lon": 103.9820779,
+   "cls": "highway/bus_stop",
+   "osm": "node/6181123754"
+  }
+ ]
+}

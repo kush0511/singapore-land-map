@@ -1,0 +1,1069 @@
+{
+ "nus_university_cultural_centre": {
+  "title": "University Cultural Centre",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/University_Cultural_Centre",
+  "wd": {}
+ },
+ "sgh_bowyer_block": {
+  "title": "Bowyer Block",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q107803643",
+  "url": "https://en.wikipedia.org/wiki/Bowyer_Block",
+  "wd": {
+   "P625": [
+    [
+     1.2807,
+     103.834
+    ]
+   ]
+  }
+ },
+ "masjid_jamae": {
+  "title": "Masjid Jamae (Chulia)",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/Masjid_Jamae_(Chulia)",
+  "wd": {}
+ },
+ "st_josephs_church_victoria_st": {
+  "title": "St. Joseph's Church, Singapore",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/St._Joseph%27s_Church,_Singapore",
+  "wd": {}
+ },
+ "sri_srinivasa_perumal": {
+  "title": "Sri Srinivasa Perumal Temple",
+  "missing": false,
+  "lat": 1.31327778,
+  "lon": 103.85619444,
+  "qid": "Q3536077",
+  "url": "https://en.wikipedia.org/wiki/Sri_Srinivasa_Perumal_Temple",
+  "wd": {
+   "P625": [
+    [
+     1.3132777777778,
+     103.85619444444
+    ]
+   ],
+   "P571": [
+    "1855-00-00"
+   ]
+  }
+ },
+ "capitol_singapore": {
+  "title": "Capitol Theatre, Singapore",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q36158363",
+  "url": "https://en.wikipedia.org/wiki/Capitol_Theatre,_Singapore",
+  "wd": {
+   "P625": [
+    [
+     1.2934872,
+     103.8513587
+    ]
+   ],
+   "P571": [
+    "1930-05-22"
+   ]
+  }
+ },
+ "cenotaph": {
+  "title": "The Cenotaph, Singapore",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q7721864",
+  "url": "https://en.wikipedia.org/wiki/The_Cenotaph,_Singapore",
+  "wd": {
+   "P625": [
+    [
+     1.29029,
+     103.85381
+    ]
+   ]
+  }
+ },
+ "former_ford_factory": {
+  "title": "Former Ford Factory",
+  "missing": false,
+  "lat": 1.3528,
+  "lon": 103.7689,
+  "qid": "Q7084005",
+  "url": "https://en.wikipedia.org/wiki/Former_Ford_Factory",
+  "wd": {
+   "P625": [
+    [
+     1.3527777777777779,
+     103.7688888888889
+    ]
+   ],
+   "P571": [
+    "1941-00-00"
+   ]
+  }
+ },
+ "changi_chapel_museum": {
+  "title": "Changi Chapel and Museum",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q5072000",
+  "url": "https://en.wikipedia.org/wiki/Changi_Chapel_and_Museum",
+  "wd": {
+   "P625": [
+    [
+     1.3621944444444445,
+     103.974
+    ]
+   ]
+  }
+ },
+ "east_coast_park": {
+  "title": "East Coast Park",
+  "missing": false,
+  "lat": 1.303956,
+  "lon": 103.926373,
+  "qid": "Q3521764",
+  "url": "https://en.wikipedia.org/wiki/East_Coast_Park",
+  "wd": {
+   "P625": [
+    [
+     1.303956,
+     103.926373
+    ]
+   ]
+  }
+ },
+ "punggol_waterway_park": {
+  "title": "Punggol Waterway Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q15269248",
+  "url": "https://en.wikipedia.org/wiki/Punggol_Waterway_Park",
+  "wd": {
+   "P625": [
+    [
+     1.41444444,
+     103.90305556
+    ]
+   ]
+  }
+ },
+ "seletar_airport": {
+  "title": "Seletar Airport",
+  "missing": false,
+  "lat": 1.419,
+  "lon": 103.86583333,
+  "qid": "Q1432865",
+  "url": "https://en.wikipedia.org/wiki/Seletar_Airport",
+  "wd": {
+   "P625": [
+    [
+     1.4169444444444,
+     103.86777777778
+    ]
+   ],
+   "P1619": [
+    "1928-02-28"
+   ]
+  }
+ },
+ "jurong_hill_lookout_tower": {
+  "title": "Jurong Hill",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q6315357",
+  "url": "https://en.wikipedia.org/wiki/Jurong_Hill",
+  "wd": {
+   "P625": [
+    [
+     1.3176083333333,
+     103.70802777778
+    ]
+   ]
+  }
+ },
+ "upper_seletar_rocket_tower": {
+  "title": "Upper Seletar Reservoir",
+  "missing": false,
+  "lat": 1.40111111,
+  "lon": 103.80388889,
+  "qid": "Q7334084",
+  "url": "https://en.wikipedia.org/wiki/Upper_Seletar_Reservoir",
+  "wd": {
+   "P625": [
+    [
+     1.4011111111111,
+     103.80388888889
+    ]
+   ]
+  }
+ },
+ "escape_theme_park": {
+  "title": "Escape Theme Park",
+  "missing": false,
+  "lat": 1.37972222,
+  "lon": 103.95527778,
+  "qid": "Q5396954",
+  "url": "https://en.wikipedia.org/wiki/Escape_Theme_Park",
+  "wd": {
+   "P625": [
+    [
+     1.37972,
+     103.955
+    ]
+   ],
+   "P571": [
+    "2000-05-00"
+   ],
+   "P3999": [
+    "2011-11-26"
+   ]
+  }
+ },
+ "sentosa_monorail": {
+  "title": "Sentosa Monorail",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q6134709",
+  "url": "https://en.wikipedia.org/wiki/Sentosa_Monorail",
+  "wd": {
+   "P576": [
+    "2005-03-16"
+   ]
+  }
+ },
+ "sisters_islands": {
+  "title": "Sisters' Islands",
+  "missing": false,
+  "lat": 1.215,
+  "lon": 103.83333333,
+  "qid": "Q838664",
+  "url": "https://en.wikipedia.org/wiki/Sisters%27_Islands",
+  "wd": {
+   "P625": [
+    [
+     1.215,
+     103.83333333
+    ]
+   ]
+  }
+ },
+ "lazarus_island": {
+  "title": "Lazarus Island",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q24947358",
+  "url": "https://en.wikipedia.org/wiki/Lazarus_Island",
+  "wd": {
+   "P625": [
+    [
+     1.22225983,
+     103.85536
+    ]
+   ]
+  }
+ },
+ "bukit_chandu": {
+  "title": "Reflections at Bukit Chandu",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q7307287",
+  "url": "https://en.wikipedia.org/wiki/Reflections_at_Bukit_Chandu",
+  "wd": {
+   "P625": [
+    [
+     1.27945,
+     103.79407
+    ]
+   ],
+   "P571": [
+    "2002-02-15"
+   ]
+  }
+ },
+ "labrador_battery": {
+  "title": "Labrador Nature Reserve",
+  "missing": false,
+  "lat": 1.26722222,
+  "lon": 103.80166667,
+  "qid": "Q14874451",
+  "url": "https://en.wikipedia.org/wiki/Labrador_Nature_Reserve",
+  "wd": {
+   "P625": [
+    [
+     1.26722,
+     103.802
+    ]
+   ]
+  }
+ },
+ "changi_beach_park": {
+  "title": "Changi Beach Park",
+  "missing": false,
+  "lat": 1.38333333,
+  "lon": 104.00166667,
+  "qid": "Q5071985",
+  "url": "https://en.wikipedia.org/wiki/Changi_Beach_Park",
+  "wd": {
+   "P625": [
+    [
+     1.3833333333333,
+     104.00166666667
+    ]
+   ]
+  }
+ },
+ "jurong_lake_gardens": {
+  "title": "Jurong Lake Gardens",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q139913086",
+  "url": "https://en.wikipedia.org/wiki/Jurong_Lake_Gardens",
+  "wd": {
+   "P625": [
+    [
+     1.336320723854246,
+     103.72879283635285
+    ]
+   ]
+  }
+ },
+ "singapore_discovery_centre": {
+  "title": "Singapore Discovery Centre",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q7522958",
+  "url": "https://en.wikipedia.org/wiki/Singapore_Discovery_Centre",
+  "wd": {
+   "P625": [
+    [
+     1.33248,
+     103.679
+    ]
+   ],
+   "P1619": [
+    "1996-11-23"
+   ]
+  }
+ },
+ "ns_square": {
+  "title": "NS Square",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q113461566",
+  "url": "https://en.wikipedia.org/wiki/NS_Square",
+  "wd": {
+   "P625": [
+    [
+     1.288333333333333,
+     103.85888888888888
+    ]
+   ],
+   "P1619": [
+    "2027-00-00"
+   ],
+   "P84": [
+    "Q944660"
+   ]
+  }
+ },
+ "haji_lane_kampong_glam": {
+  "title": "Haji Lane",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q5639900",
+  "url": "https://en.wikipedia.org/wiki/Haji_Lane",
+  "wd": {
+   "P625": [
+    [
+     1.30078,
+     103.85908
+    ]
+   ]
+  }
+ },
+ "tekka_centre": {
+  "title": "Tekka Centre",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q7695362",
+  "url": "https://en.wikipedia.org/wiki/Tekka_Centre",
+  "wd": {
+   "P625": [
+    [
+     1.3062,
+     103.851
+    ]
+   ],
+   "P1619": [
+    "1982-00-00"
+   ],
+   "P1101": [
+    "+2"
+   ]
+  }
+ },
+ "chinatown_complex": {
+  "title": "Chinatown Complex",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q107803670",
+  "url": "https://en.wikipedia.org/wiki/Chinatown_Complex",
+  "wd": {
+   "P625": [
+    [
+     1.282596,
+     103.843316
+    ]
+   ]
+  }
+ },
+ "ngee_ann_city": {
+  "title": "Ngee Ann City",
+  "missing": false,
+  "lat": 1.30277778,
+  "lon": 103.83444444,
+  "qid": "Q3133228",
+  "url": "https://en.wikipedia.org/wiki/Ngee_Ann_City",
+  "wd": {
+   "P625": [
+    [
+     1.30278,
+     103.834
+    ]
+   ],
+   "P571": [
+    "1993-00-00"
+   ],
+   "P1619": [
+    "1993-00-00"
+   ]
+  }
+ },
+ "marina_bay_cruise_centre": {
+  "title": "Marina Bay Cruise Centre Singapore",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q6763789",
+  "url": "https://en.wikipedia.org/wiki/Marina_Bay_Cruise_Centre_Singapore",
+  "wd": {
+   "P625": [
+    [
+     1.27084,
+     103.8622
+    ]
+   ],
+   "P571": [
+    "2012-05-22"
+   ]
+  }
+ },
+ "changi_budget_terminal": {
+  "title": "Budget Terminal",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/Budget_Terminal",
+  "wd": {}
+ },
+ "river_wonders": {
+  "title": "River Wonders",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q7337785",
+  "url": "https://en.wikipedia.org/wiki/River_Wonders",
+  "wd": {
+   "P625": [
+    [
+     1.403873,
+     103.790744
+    ]
+   ],
+   "P571": [
+    "2012-11-29"
+   ]
+  }
+ },
+ "dairy_farm_nature_park": {
+  "title": "Dairy Farm Nature Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q5209562",
+  "url": "https://en.wikipedia.org/wiki/Dairy_Farm_Nature_Park",
+  "wd": {
+   "P625": [
+    [
+     1.3638,
+     103.774
+    ]
+   ]
+  }
+ },
+ "bishan_amk_park": {
+  "title": "Bishan\u2013Ang Mo Kio Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q866299",
+  "url": "https://en.wikipedia.org/wiki/Bishan%E2%80%93Ang_Mo_Kio_Park",
+  "wd": {
+   "P625": [
+    [
+     1.3666666666667,
+     103.83333333333
+    ]
+   ],
+   "P571": [
+    "1988-00-00"
+   ]
+  }
+ },
+ "coney_island": {
+  "title": "Coney Island, Singapore",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q1093504",
+  "url": "https://en.wikipedia.org/wiki/Coney_Island,_Singapore",
+  "wd": {
+   "P625": [
+    [
+     1.40888889,
+     103.9225
+    ]
+   ]
+  }
+ },
+ "kranji_marshes": {
+  "title": "Kranji Marshes",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q49996435",
+  "url": "https://en.wikipedia.org/wiki/Kranji_Marshes",
+  "wd": {
+   "P625": [
+    [
+     1.416667,
+     103.728611
+    ]
+   ]
+  }
+ },
+ "thomson_nature_park": {
+  "title": "Thomson Nature Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q65117977",
+  "url": "https://en.wikipedia.org/wiki/Thomson_Nature_Park",
+  "wd": {
+   "P625": [
+    [
+     1.386471,
+     103.821074
+    ]
+   ],
+   "P571": [
+    "2019-10-12"
+   ],
+   "P1619": [
+    "2019-10-12"
+   ]
+  }
+ },
+ "windsor_nature_park": {
+  "title": "Windsor Nature Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q98597001",
+  "url": "https://en.wikipedia.org/wiki/Windsor_Nature_Park",
+  "wd": {
+   "P625": [
+    [
+     1.3575,
+     103.8225
+    ]
+   ]
+  }
+ },
+ "chestnut_nature_park": {
+  "title": "Chestnut Nature Park",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/Chestnut_Nature_Park",
+  "wd": {}
+ },
+ "rifle_range_nature_park": {
+  "title": "Rifle Range Nature Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q123111983",
+  "url": "https://en.wikipedia.org/wiki/Rifle_Range_Nature_Park",
+  "wd": {
+   "P625": [
+    [
+     1.3446254282791539,
+     103.78171777910234
+    ]
+   ],
+   "P571": [
+    "2022-11-12"
+   ]
+  }
+ },
+ "bidadari_park": {
+  "title": "Bidadari Park",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q60764291",
+  "url": "https://en.wikipedia.org/wiki/Bidadari_Park",
+  "wd": {
+   "P625": [
+    [
+     1.3398333333333332,
+     103.87333333333332
+    ]
+   ],
+   "P571": [
+    "2006-00-00"
+   ]
+  }
+ },
+ "tuas_desalination": {
+  "title": "SingSpring Desalination Plant",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/SingSpring_Desalination_Plant",
+  "wd": {}
+ },
+ "changi_naval_base": {
+  "title": "Changi Naval Base",
+  "missing": false,
+  "lat": 1.32111111,
+  "lon": 104.02583333,
+  "qid": "Q876994",
+  "url": "https://en.wikipedia.org/wiki/Changi_Naval_Base",
+  "wd": {
+   "P625": [
+    [
+     1.3210333333333,
+     104.02572222222
+    ]
+   ],
+   "P571": [
+    "2004-05-21"
+   ]
+  }
+ },
+ "jurong_rock_caverns": {
+  "title": "Jurong Rock Caverns",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q18126411",
+  "url": "https://en.wikipedia.org/wiki/Jurong_Rock_Caverns",
+  "wd": {}
+ },
+ "tekong_polder": {
+  "title": "Pulau Tekong",
+  "missing": false,
+  "lat": 1.40805556,
+  "lon": 104.05583333,
+  "qid": "Q2611322",
+  "url": "https://en.wikipedia.org/wiki/Pulau_Tekong",
+  "wd": {
+   "P625": [
+    [
+     1.4080555555556,
+     104.05583333333
+    ],
+    [
+     1.4166666666667,
+     104.05583333333
+    ]
+   ]
+  }
+ },
+ "paya_lebar_air_base": {
+  "title": "Paya Lebar Air Base",
+  "missing": false,
+  "lat": 1.36027778,
+  "lon": 103.90944444,
+  "qid": "Q3504948",
+  "url": "https://en.wikipedia.org/wiki/Paya_Lebar_Air_Base",
+  "wd": {
+   "P625": [
+    [
+     1.3602777777778,
+     103.90944444444
+    ]
+   ]
+  }
+ },
+ "sentosa_express": {
+  "title": "Sentosa Express",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q955618",
+  "url": "https://en.wikipedia.org/wiki/Sentosa_Express",
+  "wd": {
+   "P1619": [
+    "2007-01-15"
+   ]
+  }
+ },
+ "north_east_line": {
+  "title": "North East Line",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q1725116",
+  "url": "https://en.wikipedia.org/wiki/North_East_Line",
+  "wd": {
+   "P571": [
+    "2003-00-00"
+   ],
+   "P1619": [
+    "2003-00-00"
+   ]
+  }
+ },
+ "circle_line": {
+  "title": "Circle Line (Singapore)",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q2154003",
+  "url": "https://en.wikipedia.org/wiki/Circle_Line_(Singapore)",
+  "wd": {
+   "P1619": [
+    "2009-05-28"
+   ]
+  }
+ },
+ "downtown_line": {
+  "title": "Downtown Line",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q1663943",
+  "url": "https://en.wikipedia.org/wiki/Downtown_Line",
+  "wd": {
+   "P1619": [
+    "2013-12-22"
+   ]
+  }
+ },
+ "thomson_east_coast_line": {
+  "title": "Thomson\u2013East Coast Line",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q7795883",
+  "url": "https://en.wikipedia.org/wiki/Thomson%E2%80%93East_Coast_Line",
+  "wd": {
+   "P1619": [
+    "2020-01-31"
+   ]
+  }
+ },
+ "sengkang_lrt": {
+  "title": "Sengkang LRT line",
+  "missing": false,
+  "lat": 1.394564,
+  "lon": 103.900156,
+  "qid": "Q6133879",
+  "url": "https://en.wikipedia.org/wiki/Sengkang_LRT_line",
+  "wd": {
+   "P625": [
+    [
+     1.394564,
+     103.900156
+    ]
+   ],
+   "P1619": [
+    "2003-01-18"
+   ]
+  }
+ },
+ "punggol_lrt": {
+  "title": "Punggol LRT line",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q6134179",
+  "url": "https://en.wikipedia.org/wiki/Punggol_LRT_line",
+  "wd": {
+   "P1619": [
+    "2005-01-29"
+   ]
+  }
+ },
+ "tuas_west_extension": {
+  "title": "Tuas Link MRT station",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q11149382",
+  "url": "https://en.wikipedia.org/wiki/Tuas_Link_MRT_station",
+  "wd": {
+   "P625": [
+    [
+     1.346859,
+     103.637486
+    ]
+   ],
+   "P1619": [
+    "2017-06-18"
+   ]
+  }
+ },
+ "sungei_road_market": {
+  "title": "Sungei Road Thieves' Market",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/Sungei_Road_Thieves%27_Market",
+  "wd": {}
+ },
+ "tanjong_pagar_terminal": {
+  "title": "Tanjong Pagar Terminal",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/Tanjong_Pagar_Terminal",
+  "wd": {}
+ },
+ "skywaters_residences": {
+  "title": "Skywaters Residences",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q125688838",
+  "url": "https://en.wikipedia.org/wiki/Skywaters_Residences",
+  "wd": {
+   "P625": [
+    [
+     1.2758,
+     103.8472
+    ]
+   ]
+  }
+ },
+ "one_pearl_bank": {
+  "title": "One Pearl Bank",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/One_Pearl_Bank",
+  "wd": {}
+ },
+ "ioi_central_boulevard": {
+  "title": "IOI Central Boulevard Towers",
+  "missing": true,
+  "lat": null,
+  "lon": null,
+  "qid": null,
+  "url": "https://en.wikipedia.org/wiki/IOI_Central_Boulevard_Towers",
+  "wd": {}
+ },
+ "wings_of_time": {
+  "title": "Kingdom of Desire",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q1423790",
+  "url": "https://en.wikipedia.org/wiki/Kingdom_of_Desire",
+  "wd": {}
+ },
+ "changi_prison": {
+  "title": "Changi Prison",
+  "missing": false,
+  "lat": 1.357075,
+  "lon": 103.97364167,
+  "qid": "Q1763931",
+  "url": "https://en.wikipedia.org/wiki/Changi_Prison",
+  "wd": {
+   "P625": [
+    [
+     1.357075,
+     103.97364166667
+    ]
+   ],
+   "P571": [
+    "1936-00-00"
+   ],
+   "P576": [
+    "2004-00-00"
+   ]
+  }
+ },
+ "indian_heritage_centre": {
+  "title": "Indian Heritage Centre",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q25551594",
+  "url": "https://en.wikipedia.org/wiki/Indian_Heritage_Centre",
+  "wd": {
+   "P625": [
+    [
+     1.3055555555556,
+     103.85222222222
+    ]
+   ],
+   "P1619": [
+    "2015-05-07"
+   ]
+  }
+ },
+ "raffles_landing_site": {
+  "title": "Raffles's Landing Site",
+  "missing": false,
+  "lat": 1.28777778,
+  "lon": 103.85055556,
+  "qid": "Q7282563",
+  "url": "https://en.wikipedia.org/wiki/Raffles%27s_Landing_Site",
+  "wd": {
+   "P625": [
+    [
+     1.2877777777778,
+     103.85055555556
+    ]
+   ],
+   "P571": [
+    "1887-00-00"
+   ]
+  }
+ },
+ "emerald_hill": {
+  "title": "Emerald Hill, Singapore",
+  "missing": false,
+  "lat": 1.30180556,
+  "lon": 103.83905556,
+  "qid": "Q5370441",
+  "url": "https://en.wikipedia.org/wiki/Emerald_Hill,_Singapore",
+  "wd": {
+   "P625": [
+    [
+     1.3018055555556,
+     103.83905555556
+    ]
+   ]
+  }
+ },
+ "kong_meng_san": {
+  "title": "Kong Meng San Phor Kark See Monastery",
+  "missing": false,
+  "lat": 1.3614,
+  "lon": 103.836,
+  "qid": "Q2890360",
+  "url": "https://en.wikipedia.org/wiki/Kong_Meng_San_Phor_Kark_See_Monastery",
+  "wd": {
+   "P625": [
+    [
+     1.36144,
+     103.836
+    ]
+   ],
+   "P571": [
+    "1920-00-00"
+   ]
+  }
+ },
+ "ntu_chinese_heritage_centre": {
+  "title": "Chinese Heritage Centre",
+  "missing": false,
+  "lat": null,
+  "lon": null,
+  "qid": "Q131416839",
+  "url": "https://en.wikipedia.org/wiki/Chinese_Heritage_Centre",
+  "wd": {
+   "P625": [
+    [
+     1.343733,
+     103.683989
+    ]
+   ]
+  }
+ },
+ "sembawang_hot_spring": {
+  "title": "Sembawang Hot Spring Park",
+  "missing": false,
+  "lat": 1.4344,
+  "lon": 103.8224,
+  "qid": "Q7449157",
+  "url": "https://en.wikipedia.org/wiki/Sembawang_Hot_Spring_Park",
+  "wd": {
+   "P625": [
+    [
+     1.43446,
+     103.822
+    ]
+   ]
+  }
+ },
+ "mustafa_centre": {
+  "title": "Mustafa Centre",
+  "missing": false,
+  "lat": 1.30972222,
+  "lon": 103.85583333,
+  "qid": "Q6943245",
+  "url": "https://en.wikipedia.org/wiki/Mustafa_Centre",
+  "wd": {
+   "P625": [
+    [
+     1.30972,
+     103.856
+    ]
+   ],
+   "P571": [
+    "1971-00-00"
+   ],
+   "P1619": [
+    "1995-04-00"
+   ]
+  }
+ }
+}

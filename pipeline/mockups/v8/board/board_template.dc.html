@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Singapore Moving Day</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#3FA4CC}
+button{font-family:inherit}
+button:focus-visible{outline:3px solid #1E2B3C;outline-offset:2px}
+@keyframes m7-fa{from{opacity:0}to{opacity:1}}
+@keyframes m7-fb{from{opacity:0}to{opacity:1}}
+@keyframes m7-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes m7-ping{0%{transform:translate(-50%,-50%) scale(.6);opacity:.9}100%{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+@keyframes m7-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+.m7-scroll::-webkit-scrollbar{width:6px}.m7-scroll::-webkit-scrollbar-thumb{background:#C6D3D9;border-radius:3px}
+</style>
+</helmet>
+
+<div style="position:fixed;inset:0;overflow:hidden;background:#3FA4CC;color:#1E2B3C;font-family:'Bricolage Grotesque',system-ui,sans-serif;">
+
+  <!-- ===== Map: a 16:9 box that covers the viewport, so pin percentages line up with the render ===== -->
+  <div role="img" aria-label="{{mapLabel}}" style="position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);">
+    <sc-for list="{{layers}}" as="L" hint-placeholder-count="2">
+      <img src="{{L.src}}" alt="" style="{{L.style}}">
+    </sc-for>
+    <sc-for list="{{pins}}" as="p" hint-placeholder-count="6">
+      <button type="button" aria-label="{{p.aria}}" title="{{p.aria}}" onClick="{{p.pick}}" style="{{p.wrap}}">
+        <span style="{{p.ping}}"></span>
+        <span style="{{p.float}}">
+          <span style="{{p.bubble}}">{{p.ic}}</span>
+          <span style="{{p.label}}">{{p.text}}</span>
+        </span>
+        <span style="{{p.stem}}"></span>
+        <span style="{{p.dot}}"></span>
+      </button>
+    </sc-for>
+  </div>
+
+  <!-- ===== Top left: small history menu ===== -->
+  <nav aria-label="History of changes" style="{{menuStyle}}">
+    <button type="button" aria-expanded="{{menuOpenStr}}" onClick="{{toggleMenu}}" style="display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;background:transparent;color:#1E2B3C;cursor:pointer;text-align:left;">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"></path></svg>
+      <span style="font:500 11px/1 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;">History</span>
+      <span style="font-size:15px;font-weight:800;line-height:1;">{{menuYear}}</span>
+      <span style="margin-left:auto;font:500 11px/1 'DM Mono',monospace;color:#4A5A6B;">{{menuCount}}</span>
+    </button>
+    <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:8px;padding:0 10px 10px;">
+        <div role="group" aria-label="Filter by kind" style="display:flex;flex-wrap:wrap;gap:4px;">
+          <sc-for list="{{filters}}" as="fl" hint-placeholder-count="9">
+            <button type="button" aria-pressed="{{fl.pressed}}" onClick="{{fl.pick}}" style="{{fl.style}}">{{fl.ic}} {{fl.name}}</button>
+          </sc-for>
+        </div>
+        <div role="group" aria-label="Year" style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;">
+          <sc-for list="{{years}}" as="yb" hint-placeholder-count="28">
+            <button type="button" aria-pressed="{{yb.pressed}}" aria-label="{{yb.aria}}" onClick="{{yb.pick}}" style="{{yb.style}}">{{yb.name}}</button>
+          </sc-for>
+        </div>
+        <ol class="m7-scroll" style="{{listStyle}}">
+          <sc-if value="{{hasAbove}}" hint-placeholder-val="{{ false }}">
+            <li><button type="button" onClick="{{showAbove}}" style="width:100%;padding:4px;border:0;background:transparent;color:#4A5A6B;font:500 11px/1 'DM Mono',monospace;cursor:pointer;">▲ {{aboveN}} earlier this year</button></li>
+          </sc-if>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+            <li><button type="button" aria-current="{{r.current}}" onClick="{{r.pick}}" style="{{r.style}}">
+              <span style="{{r.icStyle}}">{{r.ic}}</span>
+              <span style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+                <span style="{{r.tStyle}}">{{r.t}}</span>
+                <span style="font:500 10.5px/1.2 'DM Mono',monospace;color:#4A5A6B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{r.sub}}</span>
+              </span>
+            </button></li>
+          </sc-for>
+          <sc-if value="{{hasBelow}}" hint-placeholder-val="{{ false }}">
+            <li><button type="button" onClick="{{showBelow}}" style="width:100%;padding:4px;border:0;background:transparent;color:#4A5A6B;font:500 11px/1 'DM Mono',monospace;cursor:pointer;">▼ {{belowN}} later this year</button></li>
+          </sc-if>
+        </ol>
+      </div>
+    </sc-if>
+  </nav>
+
+  <!-- ===== Top right: key ===== -->
+  <div style="{{keyStyle}}">
+    <span style="flex-basis:100%;text-align:right;font:700 10.5px/1.2 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1E2B3C;">{{keyHead}}</span>
+    <sc-for list="{{legend}}" as="lg" hint-placeholder-count="12">
+      <span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap;"><span style="{{lg.sw}}"></span>{{lg.name}}</span>
+    </sc-for>
+  </div>
+
+  <!-- ===== Bottom right: key event ===== -->
+  <section aria-live="polite" style="{{cardStyle}}">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="{{cur.stampStyle}}">{{cur.stamp}}</span>
+      <span style="font:500 12.5px/1 'DM Mono',monospace;letter-spacing:.04em;color:#4A5A6B;">{{cur.date}}</span>
+    </div>
+    <h2 style="margin:0;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-0.02em;">{{cur.title}}</h2>
+    <p style="margin:0;font-size:14.5px;line-height:1.4;">{{cur.line}}</p>
+    <span style="font:500 11px/1.3 'DM Mono',monospace;color:#4A5A6B;">{{cur.meta}}</span>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+      <button type="button" aria-label="Previous change" onClick="{{prev}}" style="{{prevStyle}}">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <button type="button" aria-label="{{playLabel}}" onClick="{{play}}" style="{{playStyle}}">
+        <sc-if value="{{isPaused}}" hint-placeholder-val="{{ true }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"></path></svg>
+        </sc-if>
+        <sc-if value="{{isPlaying}}" hint-placeholder-val="{{ false }}">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect></svg>
+        </sc-if>
+      </button>
+      <button type="button" aria-label="Next change" onClick="{{next}}" style="{{nextStyle}}">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </button>
+      <span style="margin-left:auto;font:500 11px/1 'DM Mono',monospace;color:#4A5A6B;">{{pos}}</span>
+    </div>
+  </section>
+
+  <div style="position:absolute;left:12px;bottom:6px;z-index:8;max-width:calc(100vw - 460px);font:500 9.5px/1.25 'DM Mono',monospace;color:#123447;opacity:.75;pointer-events:none;">
+    Picture map from real data: URA Master Plan zoning of that edition · OpenStreetMap and Overture buildings, one vertical scale per view · ESA WorldCover trees · SLA coastlines by year · landmarks modelled at true height (island view: footprints enlarged) · white models and blueprint land are plans, shapes approximate · Johor shown faded
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"startEvent":0,"accent":"#E4572E","$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  state = { i: null, open: true, filt: 'all', playing: false, prevR: null, flip: false, win: 0 };
+
+  componentWillUnmount() { this.stopTimer(); }
+  stopTimer() { if (this._t) { clearInterval(this._t); this._t = null; } }
+
+  renderVals() {
+    const p = this.props || {};
+    const ACC = p.accent || '#E4572E';
+    const INK = '#1E2B3C', MUTED = '#4A5A6B', PLAN = '#5F86AE', PAPER = 'rgba(255,250,238,.95)';
+
+    // ---------- data: [year, yearLabel, date, cat, title, summary, place, future, render, x%, y%] ----------
+    /*DATA*/
+
+    const CAT = {
+      landmark_open: { ic: '🏛️', name: 'Landmark opens', g: 'landmarks', col: '#C9643E' },
+      transport: { ic: '🚆', name: 'Transport', g: 'transport', col: '#2F6FC6' },
+      housing: { ic: '🏘️', name: 'Homes', g: 'homes', col: '#D9862B' },
+      reclamation: { ic: '🏝️', name: 'New land', g: 'land', col: '#B85C1E' },
+      port_airport: { ic: '🚢', name: 'Port & airport', g: 'land', col: '#4F6E8C' },
+      zoning_plan: { ic: '🗺️', name: 'Zoning & plans', g: 'plans', col: '#7A55B0' },
+      announcement: { ic: '📣', name: 'Announcement', g: 'plans', col: '#7A55B0' },
+      nature: { ic: '🌳', name: 'Nature', g: 'nature', col: '#2E8B4E' },
+      utility: { ic: '⚡', name: 'Utilities', g: 'utility', col: '#5B6B7C' },
+      demolition_closure: { ic: '🚧', name: 'Closed or demolished', g: 'lost', col: '#8A5A44' }
+    };
+    const FILT = [['all', 'All', '✦'], ['landmarks', 'Landmarks', '🏛️'], ['transport', 'Transport', '🚆'], ['homes', 'Homes', '🏘️'],
+      ['land', 'Land & port', '🏝️'], ['plans', 'Plans', '🗺️'], ['nature', 'Nature', '🌳'], ['utility', 'Utilities', '⚡'], ['lost', 'Lost', '🚧']];
+
+    const bucket = (y) => y <= 2027 ? String(y) : y <= 2030 ? '2028–30' : y < 2040 ? '2030s' : '2040s–50s';
+    const ALL = EVD.map((r, k) => ({ k, y: r[0], yl: r[1], d: r[2], c: r[3], t: r[4], s: r[5], pl: r[6], f: !!r[7], r: r[8], x: r[9], yy: r[10], b: bucket(r[0]) }));
+    const filt = this.state.filt;
+    const L = filt === 'all' ? ALL : ALL.filter((e) => (CAT[e.c] || {}).g === filt);
+    const N = L.length;
+    const startK = Number.isFinite(+p.startEvent) ? +p.startEvent : 0;
+    let pos = L.findIndex((e) => e.k === (this.state.i == null ? startK : this.state.i));
+    if (pos < 0) pos = 0;
+    const cur = L[pos] || ALL[0];
+    const R = RND[cur.r];
+    const rname = R[0];
+    const playing = !!this.state.playing;
+    const cm = CAT[cur.c] || CAT.landmark_open;
+
+    const go = (k) => { this.stopTimer(); this.setState({ i: k, playing: false, prevR: rname, flip: !this.state.flip, win: 0 }); };
+    const goPos = (q) => { const e = L[Math.max(0, Math.min(N - 1, q))]; if (e) go(e.k); };
+    const play = () => {
+      if (this.state.playing) { this.stopTimer(); this.setState({ playing: false }); return; }
+      this.stopTimer();
+      const startPos = pos >= N - 1 ? 0 : pos;
+      this.setState({ playing: true, i: L[startPos].k });
+      this._t = setInterval(() => {
+        const q = L.findIndex((e) => e.k === this.state.i);
+        if (q < 0 || q >= N - 1) { this.stopTimer(); this.setState({ playing: false }); return; }
+        const prevName = RND[L[q].r][0];
+        this.setState({ i: L[q + 1].k, prevR: prevName, flip: !this.state.flip, win: 0 });
+      }, 4200);
+    };
+
+    // ---------- map layers: previous render underneath, current fades in on top ----------
+    const layers = [];
+    const pr = this.state.prevR;
+    if (pr && pr !== rname) layers.push({ src: IMG[pr], style: 'position:absolute;inset:0;width:100%;height:100%;display:block;' });
+    layers.push({ src: IMG[rname], style: `position:absolute;inset:0;width:100%;height:100%;display:block;animation:${this.state.flip ? 'm7-fa' : 'm7-fb'} .8s ease both;` });
+
+    // ---------- pins: the current change, plus the other changes of that year drawn on the same render ----------
+    const pins = [];
+    const same = L.filter((e) => e.r === cur.r && e.b === cur.b && e.x != null && e.k !== cur.k).slice(0, 30);
+    same.forEach((e) => {
+      const c = CAT[e.c] || CAT.landmark_open;
+      pins.push({
+        aria: `${e.d || e.yl}: ${e.t}`, pick: () => go(e.k), ic: '', text: '',
+        wrap: `position:absolute;left:${e.x}%;top:${e.yy}%;transform:translate(-50%,-50%);z-index:2;padding:0;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;`,
+        ping: 'display:none;', float: 'display:none;', bubble: 'display:none;', label: 'display:none;', stem: 'display:none;',
+        dot: `display:block;width:13px;height:13px;border-radius:50%;background:${e.f ? '#FFFFFF' : c.col};border:2.5px ${e.f ? 'dashed ' + PLAN : 'solid #FFFFFF'};box-shadow:0 0 0 1.5px ${INK};`
+      });
+    });
+    if (cur.x != null) {
+      const flip = cur.x > 62;
+      pins.push({
+        aria: `${cur.d || cur.yl}: ${cur.t}`, pick: () => {}, ic: cm.ic, text: cur.pl || cur.t,
+        wrap: `position:absolute;left:${cur.x}%;top:${cur.yy}%;transform:translate(-50%,-100%);z-index:5;padding:0;border:0;background:transparent;cursor:default;display:flex;flex-direction:column;align-items:center;`,
+        ping: `display:block;position:absolute;left:50%;bottom:-3px;width:34px;height:14px;border-radius:50%;border:3px solid ${cm.col};transform:translate(-50%,-50%);animation:m7-ping 1.8s ease-out infinite;`,
+        float: 'position:relative;display:flex;align-items:center;animation:m7-bob 2.4s ease-in-out infinite;',
+        bubble: `width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;background:${cur.f ? '#F3F9FD' : '#FFFFFF'};border:3px ${cur.f ? 'dashed ' + PLAN : 'solid ' + cm.col};box-shadow:0 4px 0 ${INK};`,
+        label: `position:absolute;${flip ? 'right' : 'left'}:calc(100% + 6px);top:50%;transform:translateY(-50%);padding:4px 9px;border-radius:9px;background:${INK};color:#FFFFFF;font-size:13px;font-weight:800;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;`,
+        stem: `width:2.5px;height:22px;background:${INK};opacity:.8;`,
+        dot: `width:12px;height:5px;border-radius:50%;background:${INK};opacity:.55;margin-top:-2px;`
+      });
+    }
+
+    // ---------- top-left menu ----------
+    const narrow = typeof window !== 'undefined' && window.innerWidth < 720;
+    const open = !!this.state.open;
+    const BUCKETS = [];
+    ALL.forEach((e) => { if (!BUCKETS.includes(e.b)) BUCKETS.push(e.b); });
+    const counts = {};
+    L.forEach((e) => { counts[e.b] = (counts[e.b] || 0) + 1; });
+    const years = BUCKETS.map((b) => {
+      const sel = b === cur.b, n = counts[b] || 0, futB = !/^\d{4}$/.test(b) || +b > 2026;
+      const first = L.find((e) => e.b === b);
+      return {
+        name: /^\d{4}$/.test(b) ? "'" + b.slice(2) : b.replace('2040s–50s', "'40s–50s").replace('2028–30', "'28–30").replace('2030s', "'30s"),
+        aria: `${b}: ${n} changes`, pressed: String(sel), pick: () => { if (first) go(first.k); },
+        style: `${b.length > 4 ? 'grid-column:span 2;' : ''}padding:4px 0;border-radius:6px;border:1.5px ${futB ? 'dashed' : 'solid'} ${sel ? INK : (futB ? PLAN : '#C6D3D9')};background:${sel ? INK : (n ? '#FFFFFF' : 'transparent')};color:${sel ? '#FFFFFF' : (n ? INK : '#9AA6B2')};font:${sel ? 700 : 500} 11px/1 'DM Mono',monospace;cursor:${n ? 'pointer' : 'default'};`
+      };
+    });
+    const inYear = L.filter((e) => e.b === cur.b);
+    const cy = inYear.findIndex((e) => e.k === cur.k);
+    const WIN = narrow ? 5 : 9;
+    const s0 = Math.max(0, Math.min(inYear.length - WIN, cy - Math.floor(WIN / 2)));
+    const shown = inYear.slice(s0, s0 + WIN);
+    const rows = shown.map((e) => {
+      const c = CAT[e.c] || CAT.landmark_open, sel = e.k === cur.k;
+      return {
+        ic: c.ic, t: e.t, sub: `${e.d || e.yl}${e.pl ? ' · ' + e.pl : ''}`, current: sel ? 'true' : 'false', pick: () => go(e.k),
+        style: `display:flex;align-items:flex-start;gap:8px;width:100%;padding:6px 7px;border-radius:9px;border:${sel ? 2 : 1.5}px solid ${sel ? INK : 'transparent'};background:${sel ? '#FFFFFF' : 'transparent'};box-shadow:${sel ? '0 3px 0 ' + INK : 'none'};color:${INK};cursor:pointer;text-align:left;`,
+        icStyle: `flex:none;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;background:${e.f ? '#F3F9FD' : '#FFFFFF'};border:1.5px ${e.f ? 'dashed ' + PLAN : 'solid ' + c.col};`,
+        tStyle: `font-size:13px;line-height:1.2;font-weight:${sel ? 800 : 600};display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;`
+      };
+    });
+    const filters = FILT.map(([k, name, ic]) => ({
+      name, ic, pressed: String(k === filt),
+      pick: () => { this.stopTimer(); const keep = k === 'all' || (CAT[cur.c] || {}).g === k; const L2 = k === 'all' ? ALL : ALL.filter((e) => (CAT[e.c] || {}).g === k); const nxt = keep ? cur : (L2.find((e) => e.y >= cur.y) || L2[L2.length - 1]); this.setState({ filt: k, playing: false, i: nxt ? nxt.k : this.state.i, prevR: rname, flip: !this.state.flip }); },
+      style: `padding:3px 7px;border-radius:999px;border:1.5px solid ${k === filt ? INK : '#C6D3D9'};background:${k === filt ? INK : '#FFFFFF'};color:${k === filt ? '#FFFFFF' : INK};font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;`
+    }));
+    const menuStyle = `position:absolute;left:16px;top:16px;z-index:12;width:${open ? (narrow ? 'calc(100vw - 32px)' : '318px') : 'auto'};box-sizing:border-box;border-radius:16px;background:${PAPER};border:2px solid ${INK};box-shadow:0 4px 0 ${INK};`;
+
+    // ---------- key (top right) ----------
+    const isPlanView = /future|2030|2040/.test(R[2]);
+    const legend = [
+      { name: 'Homes', c: '#F7D58B' }, { name: 'Offices & shops', c: '#9CC3EE' }, { name: 'Industry', c: '#C9B3E6' },
+      { name: 'Port & airport', c: '#C3CBD6' }, { name: 'Schools & civic', c: '#F3A9B4' }, { name: 'Defence', c: '#B9BF92' },
+      { name: 'Reserve (undecided)', c: '#FBFAF5', hatch: true }, { name: 'Parks & nature', c: '#9AD07A' }, { name: 'Sports & golf', c: '#BEDD7A' },
+      { name: 'Water', c: '#5DB5DA' }, { name: 'Planned land / white model = plan', c: '#EAF5FB', plan: true }
+    ].map((l) => ({ name: l.name, sw: `display:inline-block;width:12px;height:12px;border-radius:3px;box-sizing:border-box;background:${l.hatch ? 'repeating-linear-gradient(45deg,#FBFAF5 0 2px,#D8D2C4 2px 3.5px)' : l.c};border:${l.plan ? '1.5px dashed ' + PLAN : '1.5px solid ' + INK};` }));
+    const keyHead = `${R[1]} · ${R[2]} · ${R[3]} zoning`;
+    const keyStyle = `position:absolute;right:16px;top:16px;z-index:9;display:${narrow && open ? 'none' : 'flex'};flex-wrap:wrap;justify-content:flex-end;gap:5px 11px;max-width:${narrow ? 'calc(100vw - 32px)' : '410px'};padding:8px 12px;box-sizing:border-box;border-radius:14px;background:rgba(255,250,238,.92);border:1.5px solid ${INK};font:500 11px/1.2 'DM Mono',monospace;color:#2B4A5C;`;
+
+    // ---------- card (bottom right) ----------
+    const cardStyle = `position:absolute;right:16px;bottom:22px;z-index:10;width:${narrow ? 'calc(100vw - 32px)' : 'min(380px,calc(100vw - 32px))'};box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:14px 16px 12px;border-radius:18px;background:${PAPER};border:2.5px solid ${INK};box-shadow:0 5px 0 ${INK};animation:m7-in .4s ease both;`;
+    const btn = (dis) => `display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;border:2px solid ${INK};background:#FFFFFF;color:${INK};box-shadow:0 2px 0 ${INK};cursor:${dis ? 'default' : 'pointer'};opacity:${dis ? 0.4 : 1};padding:0;`;
+    const dateTxt = cur.d && cur.d.length > 4 ? new Date(cur.d + (cur.d.length === 7 ? '-01' : '')).toLocaleDateString('en-GB', cur.d.length === 7 ? { month: 'long', year: 'numeric', timeZone: 'UTC' } : { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : (cur.yl || '');
+
+    return {
+      mapLabel: `Picture map of Singapore, ${R[1]}, ${R[2]}: ${cur.t}.`,
+      layers, pins,
+      menuStyle, menuOpen: open, menuOpenStr: String(open),
+      toggleMenu: () => this.setState({ open: !open }),
+      menuYear: cur.b, menuCount: `${pos + 1} / ${N}`,
+      filters, years, rows, listStyle: `list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:${narrow ? '34vh' : 'calc(100vh - 330px)'};overflow:auto;`,
+      hasAbove: s0 > 0, aboveN: s0, showAbove: () => go(inYear[Math.max(0, s0 - 1)].k),
+      hasBelow: s0 + WIN < inYear.length, belowN: inYear.length - s0 - WIN, showBelow: () => go(inYear[Math.min(inYear.length - 1, s0 + WIN)].k),
+      keyStyle, keyHead, legend,
+      cardStyle,
+      cur: {
+        title: cur.t, line: cur.s, date: dateTxt + (cur.f ? ' · plan' : ''),
+        meta: `📍 ${cur.pl || 'Singapore'} · map: ${R[1].toLowerCase()}, ${R[2]}`,
+        stamp: cm.name,
+        stampStyle: `display:inline-block;font:500 10.5px/1 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#FFFFFF;background:${cur.f ? PLAN : cm.col};padding:5px 8px;border-radius:6px;`
+      },
+      prev: () => goPos(pos - 1), next: () => goPos(pos + 1), play,
+      isPlaying: playing, isPaused: !playing, playLabel: playing ? 'Pause' : 'Play through the changes',
+      prevStyle: btn(pos === 0), nextStyle: btn(pos >= N - 1),
+      playStyle: `display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px solid ${INK};background:${ACC};color:#FFFFFF;box-shadow:0 3px 0 ${INK};cursor:pointer;padding:0;`,
+      pos: `${pos + 1} of ${N}`
+    };
+  }
+}
+</script>
+</body>
+</html>

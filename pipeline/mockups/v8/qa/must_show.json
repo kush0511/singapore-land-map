@@ -1,0 +1,59 @@
+{
+  "_doc": "Per-view must-show landmarks. Keys are matched against the render name (substring, after removing the 'v7_'/'v8_' prefix); every matching block applies. 'all': each id must be anchored AND drawn (drawn flag 1) when it is visible in the render's year (year_from/year_to/status rules of landmarks/catalog.py). 'any': for each group, at least one visible id must be drawn. Ids not yet open (or already gone) in the render's year are skipped, so one list covers every era. Add to these lists; do not shorten them to make a render pass.",
+  "island": {
+    "all": ["marina_bay_sands", "singapore_flyer", "supertree_grove", "esplanade", "merlion", "jewel_changi",
+            "changi_control_tower", "national_stadium", "old_national_stadium", "singapore_zoo", "botanic_gardens",
+            "universal_studios", "jurong_island", "tuas_port", "pasir_panjang_terminal", "kranji_racecourse",
+            "johor_causeway", "tuas_second_link", "marina_barrage", "pulau_ubin", "paya_lebar_air_base",
+            "semakau_landfill", "tekong_polder", "science_centre", "raffles_hotel"],
+    "any": [["changi_t1", "changi_t2", "changi_t3", "changi_t4", "changi_airport_terminals"],
+            ["sentosa_merlion", "tiger_sky_tower", "fort_siloso", "singapore_cable_car"],
+            ["night_safari", "river_wonders", "bird_paradise", "jurong_bird_park"]]
+  },
+  "marina": {
+    "all": ["marina_bay_sands", "artscience_museum", "esplanade", "singapore_flyer", "supertree_grove", "flower_dome",
+            "cloud_forest", "merlion", "fullerton_hotel", "helix_bridge", "marina_barrage", "lau_pa_sat",
+            "the_float_marina_bay", "ns_square", "clifford_pier", "asian_civilisations_museum", "national_gallery",
+            "padang", "victoria_theatre", "cavenagh_bridge", "raffles_hotel", "mbfc", "marina_one", "founders_memorial"],
+    "any": [["one_raffles_place", "uob_plaza", "republic_plaza", "ocbc_centre"]]
+  },
+  "civic": {
+    "all": ["raffles_hotel", "national_museum", "fort_canning", "national_gallery", "padang", "chijmes",
+            "st_andrews_cathedral", "ion_orchard", "ngee_ann_city", "parliament_house", "supreme_court_new", "istana"],
+    "any": [["peranakan_museum", "armenian_church", "cathedral_good_shepherd"]]
+  },
+  "sentosa": {
+    "all": ["universal_studios", "sentosa_merlion", "tiger_sky_tower", "fort_siloso", "singapore_cable_car",
+            "sentosa_express", "vivocity", "singapore_oceanarium", "underwater_world"],
+    "any": [["henderson_waves", "reflections_keppel_bay", "labrador_battery"]]
+  },
+  "kallang": {
+    "all": ["national_stadium", "old_national_stadium", "singapore_indoor_stadium", "old_kallang_airport",
+            "keppel_marina_east_desal"],
+    "any": []
+  },
+  "changi": {
+    "all": ["jewel_changi", "changi_control_tower", "changi_t5", "tekong_polder", "changi_naval_base"],
+    "any": [["changi_t1", "changi_t2", "changi_t3", "changi_t4", "changi_airport_terminals"]]
+  },
+  "jld": {
+    "all": ["chinese_japanese_gardens", "jurong_lake_gardens", "science_centre", "new_science_centre"],
+    "any": []
+  },
+  "mandai": {
+    "all": ["singapore_zoo", "night_safari", "river_wonders", "bird_paradise", "rainforest_wild", "mandai_rainforest_resort"],
+    "any": []
+  },
+  "tuas": {
+    "all": ["tuas_port", "tuas_second_link", "tuas_nexus", "tuas_desalination"],
+    "any": []
+  },
+  "punggol": {
+    "all": ["punggol_digital_district", "punggol_waterway_park"],
+    "any": []
+  },
+  "paya_lebar": {
+    "all": ["paya_lebar_air_base"],
+    "any": []
+  }
+}

@@ -1,0 +1,13 @@
+id,old_lon,old_lat,new_lon,new_lat,delta_m,source,confidence
+changi_t5,104.005,1.35,103.995931,1.333024,2131,OSM way/683354842 'Changi Airport Terminal 5' (aeroway/terminal) via Nominatim; OSM T5 aeroway terminal polygon,high
+tengah_air_base_expansion,103.7086,1.3871,103.696493,1.398792,1867,OSM way/1258945207 'Tengah Air Base Expansion' (landuse/construction) via Nominatim,high
+toa_payoh_integrated_development,103.8507,1.3355,103.851624,1.330287,586,OSM way/736926088 'Toa Payoh Integrated Development (U/C)' (landuse/construction) via Nominatim,high
+tampines_north_polyclinic,103.939,1.366,103.937553,1.363305,339,OSM way/819300336 'Tampines North Polyclinic' (amenity/clinic) via Nominatim,high
+semakau_landfill,103.76194,1.20611,103.763877,1.204926,252,OSM way/748561459 'Semakau Landfill' (natural/scrub) via Nominatim; nearest point inside landfill polygon,medium
+clarke_quay,103.846,1.29002,103.844579,1.289599,165,OSM node/2601316092 'Clarke Quay' (place/neighbourhood) via Nominatim,medium
+chinatown_shophouses,103.84448,1.2834,103.845455,1.28272,132,OSM node/6497742269 'Pagoda Street' (historic/memorial) via Nominatim; Pagoda Street,medium
+psa_supply_chain_hub_tuas,103.62,1.27,103.61783,1.266931,417,OSM way/1426814363 'PSA Supply Chain Hub @ Tuas' (landuse/construction) via Nominatim,medium
+sisters_islands,103.83333,1.215,103.834551,1.213952,179,OSM way/112431275 'Pulau Subar Laut' (place/islet) via Nominatim; Pulau Subar Laut (bigger of the two islets),medium
+east_coast_park,103.94136,1.30762,103.941075,1.308479,100,OSM relation/19580129 'East Coast Park' (leisure/park) via Nominatim; old point 60 m offshore; nearest point inside park polygon,medium
+koon_seng_shophouses,103.90522,1.31224,103.902457,1.310372,370,"OSM node/5018207223 'Peranakan Terrace houses' (tourism/attraction) via Nominatim; Peranakan Terrace houses, Koon Seng Rd; verify",low
+woodlands_checkpoint,103.76857,1.44596,103.768841,1.444373,178,OSM way/450538616 'Woodlands Checkpoint (Block B)' (building/yes) via Nominatim; Block B building only; complex centroid may be better,low
