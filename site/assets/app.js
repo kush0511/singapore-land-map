@@ -70,6 +70,9 @@
       renderAll();
     }
     new ResizeObserver(() => document.documentElement.style.setProperty('--card-h', $('#card').offsetHeight + 'px')).observe($('#card'));
+    const ro = new ResizeObserver(invalidatePanels);
+    ['#menu', '#key', '#card', '#zoomctl'].forEach((q) => $(q) && ro.observe($(q)));
+    window.addEventListener('resize', invalidatePanels);
   }
 
   function parseHash() {
@@ -299,7 +302,7 @@
     $('#menuYear').textContent = '· ' + yearLabel(S.Y);
     $('#menuCount').textContent = `${list.length}`;
     $('#menuCount').title = `${list.length} events in view (${map.band()} zoom)`;
-    if (!S.open) { $('#menuBody').innerHTML = ''; return; }
+    if (!S.open) { setHTML($('#menuBody'), ''); return; }
     const af = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fid : null;
     let h = '<div class="filters" role="group" aria-label="Filter by kind">';
     FILT.forEach(([k, name, ic]) => {
@@ -329,7 +332,7 @@
       }
     }
     h += '</ol>';
-    $('#menuBody').innerHTML = h;
+    if (!setHTML($('#menuBody'), h)) return;
     if (af) {
       const el = $('#menuBody').querySelector(`[data-fid="${CSS.escape(af)}"]`);
       if (el) el.focus({ preventScroll: true });
@@ -382,7 +385,7 @@
     const el = $('#ledger');
     const show = (map.isMP(S.Y) || S.changes) && map.layerToggles().zoning;
     const L = show ? map.ledger(7) : null;
-    if (!L || !L.rows.length) { el.hidden = true; el.innerHTML = ''; return; }
+    if (!L || !L.rows.length) { el.hidden = true; setHTML(el, ''); return; }
     const z = L.z;
     const sw = (k) => `<span class="sw" style="background:${esc(z.accent[k] || z.palette[k] || '#ccc')}"></span>`;
     let h = `<div class="ledger-title">${esc(L.title)} <span class="muted">· in view</span></div><ul>`;
@@ -392,7 +395,7 @@
         `<span class="ha">+${Math.round(r.ha)} ha</span></button></li>`;
     });
     h += '</ul>';
-    el.innerHTML = h;
+    setHTML(el, h);
     el.hidden = false;
   }
 
@@ -447,7 +450,7 @@
       if (e.members && e.members.length) meta += ` · ${e.members.length} parts (zoom in to see them)`;
       if (e.src && /^https?:\/\//.test(e.src)) meta += ` · <a href="${esc(e.src)}" target="_blank" rel="noopener noreferrer">source</a>`;
       $('#cmeta').innerHTML = meta;
-      $('#centries').innerHTML = '';
+      setHTML($('#centries'), '');
       document.title = `${e.t} · Singapore, Moving Day`;
     } else {
       renderCardBody();
@@ -505,8 +508,8 @@
     ent.sort((a, b) => b.w - a.w);
     const shown = ent.slice(0, narrow() ? 3 : 6);
     entryRefs = shown.map((x) => x.c);
-    $('#centries').innerHTML = shown.map((x, i) => `<li><button type="button" class="entry" data-entry="${i}"><span aria-hidden="true">${x.ic}</span> ${esc(x.txt)}</button></li>`).join('') +
-      (ent.length > shown.length ? `<li class="entry-more">+${ent.length - shown.length} more in view</li>` : '');
+    setHTML($('#centries'), shown.map((x, i) => `<li><button type="button" class="entry" data-entry="${i}"><span aria-hidden="true">${x.ic}</span> ${esc(x.txt)}</button></li>`).join('') +
+      (ent.length > shown.length ? `<li class="entry-more">+${ent.length - shown.length} more in view</li>` : ''));
   }
   let entryRefs = [];
 
@@ -534,8 +537,13 @@
 
   /* ---------------------------------------------------------------- pins, flags, chevrons */
   let pinEls = [];
+  let pinKey = '';
   function buildPins() {
     const box = $('#pins');
+    const inv = S.mode === 'story' && S.k != null ? null : inViewEvents(S.Y).filter((x) => x.pin).slice(0, 40);
+    const key = inv ? 'v' + inv.map((x) => x.k).join(',') : 's' + S.k;
+    if (key === pinKey && box.childElementCount === pinEls.length) { if (map && map.lastT) placePins(map.lastT); return; }
+    pinKey = key;
     box.innerHTML = '';
     pinEls = [];
     if (S.mode === 'story' && S.k != null) {
@@ -551,7 +559,7 @@
         pinEls.push({ el: d, e, small: false });
       }
     } else {
-      inViewEvents(S.Y).filter((x) => x.pin).slice(0, 40).forEach((x) => {
+      inv.forEach((x) => {
         const c = CAT[x.c] || CAT.landmark_open;
         const b = document.createElement('button');
         b.type = 'button';
@@ -567,24 +575,40 @@
     if (map && map.lastT) placePins(map.lastT);
   }
 
+  /* per-frame DOM writes: only when a value changed, and no layout reads (sizes are measured once) */
+  function put(el, prop, v) {
+    const c = el._st || (el._st = {});
+    if (c[prop] === v) return;
+    c[prop] = v;
+    if (prop === 'tabIndex') el.tabIndex = v; else el.style[prop] = v;
+  }
+  function putXY(el, x, y) {
+    // round to device pixels so sub-pixel jitter does not restyle the element every frame
+    const d = window.devicePixelRatio || 1;
+    put(el, 'transform', `translate(${Math.round(x * d) / d}px, ${Math.round(y * d) / d}px)`);
+  }
+
   function placePins(T) {
     const placed = [];
     pinEls.forEach((p) => {
       const [x, y] = p.e.pin;
       const sx = x * T.s + T.ox, sy = y * T.s + T.oy;
       if (!p.small) {
-        const h = p.el.offsetHeight || 70, w = p.el.offsetWidth || 42;
-        p.el.style.transform = `translate(${sx - w / 2}px, ${sy - h}px)`;
-        p.el.classList.toggle('flip', sx > T.w * 0.62);
-        p.el.style.visibility = sx < -50 || sx > T.w + 50 || sy < -80 || sy > T.h + 80 ? 'hidden' : 'visible';
+        if (!p.h) { p.h = p.el.offsetHeight || 70; p.w = p.el.offsetWidth || 42; }
+        const vis = !(sx < -50 || sx > T.w + 50 || sy < -80 || sy > T.h + 80);
+        put(p.el, 'visibility', vis ? 'visible' : 'hidden');
+        if (!vis) return;
+        putXY(p.el, sx - p.w / 2, sy - p.h);
+        const flip = sx > T.w * 0.62;
+        if (p.flip !== flip) { p.flip = flip; p.el.classList.toggle('flip', flip); }
         return;
       }
       let show = sx > 0 && sx < T.w && sy > 0 && sy < T.h;
-      if (show && placed.some((q) => Math.hypot(q[0] - sx, q[1] - sy) < 15)) show = false;
+      if (show && placed.some((q) => Math.abs(q[0] - sx) < 15 && Math.abs(q[1] - sy) < 15 && Math.hypot(q[0] - sx, q[1] - sy) < 15)) show = false;
       if (show) placed.push([sx, sy]);
-      p.el.style.transform = `translate(${sx}px, ${sy}px)`;
-      p.el.style.visibility = show ? 'visible' : 'hidden';
-      p.el.tabIndex = show ? 0 : -1;
+      put(p.el, 'visibility', show ? 'visible' : 'hidden');
+      put(p.el, 'tabIndex', show ? 0 : -1);
+      if (show) putXY(p.el, sx, sy);
     });
   }
 
@@ -622,8 +646,7 @@
         return { el: b, f };
       });
     }
-    const placed = flagEls.length ? ['#menu', '#key', '#card', '#zoomctl'].map((q) => $(q)).filter((el) => el && el.offsetParent)
-      .map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }) : [];
+    const placed = flagEls.length ? panelRects().slice() : [];
     flagEls.forEach(({ el, f }, i) => {
       const g = list[i] || f;
       const sx = g.x * T.s + T.ox, sy = g.y * T.s + T.oy;
@@ -632,12 +655,24 @@
       let vis = !(sx < -20 || sx > T.w + 20 || sy < -20 || sy > T.h + 20);
       if (vis && placed.some((q) => !(r[2] < q[0] || r[0] > q[2] || r[3] < q[1] || r[1] > q[3]))) vis = false;
       if (vis) placed.push(r);
-      el.style.transform = `translate(${sx}px, ${sy}px)`;
-      el.style.opacity = String(g.a == null ? 1 : g.a);
-      el.style.visibility = vis ? 'visible' : 'hidden';
-      el.tabIndex = vis ? 0 : -1;
+      put(el, 'visibility', vis ? 'visible' : 'hidden');
+      put(el, 'tabIndex', vis ? 0 : -1);
+      if (!vis) return;
+      putXY(el, sx, sy);
+      put(el, 'opacity', String(g.a == null ? 1 : Math.round(g.a * 50) / 50));
     });
   }
+
+  /* panel rectangles (flags and chevrons avoid them): measured when the layout changes, not every frame */
+  let panelCache = null;
+  function panelRects() {
+    if (!panelCache) {
+      panelCache = ['#menu', '#key', '#card', '#zoomctl'].map((q) => $(q)).filter((el) => el && el.offsetParent)
+        .map((el) => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; });
+    }
+    return panelCache;
+  }
+  function invalidatePanels() { panelCache = null; }
 
   function showTip(anchor, text) {
     if (flagTip) flagTip.remove();
@@ -717,7 +752,26 @@
   }
 
   let lastBand = null;
+  /* moveend: the lists, card, pins and ledger follow the view. Debounced and run when the browser is idle, so the end
+     of a pan or zoom never hitches; each panel is only rewritten when its content changed. */
+  let meTimer = null, meIdle = null;
   function onMoveEnd() {
+    if (!map) return;
+    invalidatePanels();
+    clearTimeout(meTimer);
+    if (meIdle && window.cancelIdleCallback) cancelIdleCallback(meIdle);
+    meTimer = setTimeout(() => {
+      meIdle = window.requestIdleCallback ? requestIdleCallback(moveEndWork, { timeout: 300 }) : (moveEndWork(), null);
+    }, 120);
+  }
+  function setHTML(el, h) {
+    if (el._h === h) return false;
+    el._h = h;
+    el.innerHTML = h;
+    return true;
+  }
+  function moveEndWork() {
+    meIdle = null;
     if (!map) return;
     const b = map.band();
     renderMenu();

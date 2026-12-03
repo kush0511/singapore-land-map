@@ -19,6 +19,24 @@
   const fetchJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
   const P1 = 1200, P2 = 1300, RIM = 2000;
 
+  /* Zoom feel. Each wheel event zooms at once, about the cursor, in proportion to its delta (no buffering, no animated
+     steps, no snapping to whole zoom levels), so a trackpad swipe and its momentum tail track the fingers.
+     WHEEL: a firm two-finger swipe (~750 px of deltaY with momentum) is ~3 doublings; whole island to L4 is two swipes.
+     PINCH: ctrl+wheel (Chrome / Edge / Firefox send deltaY ~ -100 ln(scale)); a 2x pinch is ~1.5 doublings.
+     SAFARI_PINCH: doublings per doubling of Safari's gesturechange scale.
+     Large single deltas (mouse-wheel notches) are eased over NOTCH_MS instead of jumping. */
+  const ZOOM = {
+    WHEEL_DOUBLINGS_PER_PX: 1 / 250,
+    PINCH_DOUBLINGS_PER_PX: 1 / 45,
+    SAFARI_PINCH: 1.5,
+    NOTCH_PX: 50,
+    NOTCH_MS: 140,
+    END_MS: 180,
+    BUTTON_MS: 200,
+    TILE_FADE_MS: 160
+  };
+  const BMP_CACHE = 220;           // decoded tile bitmaps kept (plain era tiles and per-year composites)
+
   /* ------------------------------------------------------------------ geometry helpers (flat rings) */
   function pathOf(polys) {
     const p = new Path2D();
@@ -59,6 +77,14 @@
       a += (k ? -1 : 1) * Math.abs(s / 2);
     }));
     return Math.max(0, a);
+  }
+  function sigOf(list) {
+    let h = 5381;
+    for (const c of list) {
+      const k = c.kind + ':' + c.id;
+      for (let i = 0; i < k.length; i++) h = ((h << 5) + h + k.charCodeAt(i)) | 0;
+    }
+    return list.length + '.' + (h >>> 0).toString(36);
   }
   function scalePolys(polys, ax, ay, sp, kz) {
     // landmark silhouettes are exported at L4; coarser levels draw landmarks larger in plan (sp) and taller (kz)
@@ -108,7 +134,13 @@
 
       const extent = [0, -this.H, this.W, 0];
       this.proj = new ol.proj.Projection({ code: 'SG-PICTURE-MAP', units: 'pixels', extent });
+      this.setupGrid();
+      this.bmp = new Map();          // tile bitmap LRU: key -> Promise<ImageBitmap|canvas>
       const layers = this.eraList.map((id) => (this.layers[id] = this.makeLayer(id)));
+      // the year at rest: one layer whose tiles are era A with era B already masked in (see makeYearSource)
+      this.comp = new ol.layer.Tile({ preload: Infinity, visible: false, zIndex: 0, className: 'era era-comp', useInterimTilesOnError: true });
+      this.compSources = new Map();
+      layers.push(this.comp);
       this.minRes = 0.5;
       this.maxRes = this.W / 200;
       this.view = new ol.View({
@@ -118,47 +150,228 @@
       });
       const idef = (ol.interaction.defaults && ol.interaction.defaults.defaults) || ol.interaction.defaults;
       this.map = new ol.Map({
-        target: opts.target, layers, view: this.view, controls: [], maxTilesLoading: 32,
-        interactions: idef({ altShiftDragRotate: false, pinchRotate: false, keyboard: false, shiftDragZoom: true })
+        target: opts.target, layers, view: this.view, controls: [], maxTilesLoading: 24,
+        // wheel and trackpad zoom are handled by onWheel (proportional, immediate); drag pan keeps OL's kinetic release
+        interactions: idef({ altShiftDragRotate: false, pinchRotate: false, keyboard: false, shiftDragZoom: true,
+          mouseWheelZoom: false, zoomDuration: ZOOM.BUTTON_MS })
       });
       this.map.on('postrender', (ev) => this.onPostRender(ev));
-      window.addEventListener('resize', () => this.resizeFx());
+      this.wireZoom();
+      window.addEventListener('resize', () => { this.resizeFx(); this._vpRect = null; });
       this.resizeFx();
     }
 
     /* ------------------------------------------------------------------ tiles (DZI, 1 px overlap) */
-    makeLayer(id) {
-      const f = this.man.format || {}, T = f.tile_size || 512, ov = f.overlap || 0;
-      const er = (this.man.eras && this.man.eras[id]) || {};
-      const maxZ = er.max_dzi_level || Math.ceil(Math.log2(Math.max(this.W, this.H)));
-      const minZ = maxZ - 9;   // DZI level 7: the whole island in ~75 px
+    setupGrid() {
+      const f = this.man.format || {};
+      this.T = f.tile_size || 512;
+      this.ov = f.overlap || 0;
+      const any = (this.man.eras && Object.values(this.man.eras)[0]) || {};
+      this.maxZ = any.max_dzi_level || Math.ceil(Math.log2(Math.max(this.W, this.H)));
+      this.minZ = this.maxZ - 9;   // DZI level 7: the whole island in ~75 px
       const res = [];
-      for (let z = minZ; z <= maxZ; z++) res.push(Math.pow(2, maxZ - z));
-      const grid = new ol.tilegrid.TileGrid({ extent: [0, -this.H, this.W, 0], origin: [0, 0], resolutions: res, tileSize: T });
-      const tmpl = this.base + (er.dzi ? er.dzi.replace(/\.dzi$/, '_files') : `${id}/${id}_files`);
-      const source = new ol.source.TileImage({
-        projection: this.proj, tileGrid: grid, transition: reduced() ? 0 : 350, wrapX: false,
-        tileUrlFunction: (tc) => (tc ? `${tmpl}/${minZ + tc[0]}/${tc[1]}_${tc[2]}.webp` : undefined),
-        tileLoadFunction: (tile, src) => {
+      for (let z = this.minZ; z <= this.maxZ; z++) res.push(Math.pow(2, this.maxZ - z));
+      this.grid = new ol.tilegrid.TileGrid({ extent: [0, -this.H, this.W, 0], origin: [0, 0], resolutions: res, tileSize: this.T });
+    }
+
+    tileUrl(era, dz, x, y) {
+      const er = (this.man.eras && this.man.eras[era]) || {};
+      const tmpl = this.base + (er.dzi ? er.dzi.replace(/\.dzi$/, '_files') : `${era}/${era}_files`);
+      return `${tmpl}/${dz}/${x}_${y}.webp`;
+    }
+
+    /* LRU of decoded tiles. Decoding and the 1 px overlap crop happen in createImageBitmap, off the main thread. */
+    cached(key, make) {
+      let p = this.bmp.get(key);
+      if (p) { this.bmp.delete(key); this.bmp.set(key, p); return p; }
+      p = make();
+      this.bmp.set(key, p);
+      p.catch(() => this.bmp.delete(key));
+      if (this.bmp.size > BMP_CACHE) this.bmp.delete(this.bmp.keys().next().value);
+      return p;
+    }
+
+    eraTile(era, dz, x, y) {
+      const T = this.T, sx = x > 0 ? this.ov : 0, sy = y > 0 ? this.ov : 0;
+      const url = this.tileUrl(era, dz, x, y);
+      return this.cached(url, () => {
+        if (window.createImageBitmap) {
+          // a T x T crop past the image edge comes back transparent, like the old padded canvas
+          return fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(url + ' ' + r.status))))
+            .then((b) => createImageBitmap(b, sx, sy, T, T));
+        }
+        return new Promise((resolve, reject) => {
           const img = new Image();
           img.decoding = 'async';
           img.onload = () => {
-            const tc = tile.getTileCoord();
-            const sx = tc[1] > 0 ? ov : 0, sy = tc[2] > 0 ? ov : 0;
-            const sw = Math.min(T, img.naturalWidth - sx), sh = Math.min(T, img.naturalHeight - sy);
             const c = document.createElement('canvas');
             c.width = T; c.height = T;
-            c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-            tile.setImage(c);
+            c.getContext('2d').drawImage(img, sx, sy, Math.min(T, img.naturalWidth - sx), Math.min(T, img.naturalHeight - sy), 0, 0,
+              Math.min(T, img.naturalWidth - sx), Math.min(T, img.naturalHeight - sy));
+            resolve(c);
           };
-          img.onerror = () => tile.setState(3);
-          img.src = src;
+          img.onerror = () => reject(new Error(url));
+          img.src = url;
+        });
+      });
+    }
+
+    makeLayer(id) {
+      const minZ = this.minZ;
+      const source = new ol.source.TileImage({
+        projection: this.proj, tileGrid: this.grid, transition: reduced() ? 0 : ZOOM.TILE_FADE_MS, wrapX: false,
+        tileUrlFunction: (tc) => (tc ? `${id}/${minZ + tc[0]}/${tc[1]}/${tc[2]}` : undefined),
+        tileLoadFunction: (tile) => {
+          const tc = tile.getTileCoord();
+          this.eraTile(id, minZ + tc[0], tc[1], tc[2]).then((im) => tile.setImage(im), () => tile.setState(3));
         }
       });
-      const layer = new ol.layer.Tile({ source, preload: 1, visible: false, zIndex: 1, className: `era era-${id}` });
+      // preload: every coarser level of the view is loaded too, so a zoom never shows a blank tile
+      const layer = new ol.layer.Tile({ source, preload: Infinity, visible: false, zIndex: 1, className: `era era-${id}` });
       layer.set('era', id);
       layer.on('postrender', (ev) => this.onLayerPost(id, ev));
       return layer;
+    }
+
+    /* A year at rest as one tile source: each tile is era A's tile with era B's tile drawn inside the changes revealed
+       by year Y (the same fill + feather stroke as the live mask), composed once when the tile loads. Tiles with no
+       change are era A's own bitmap; B tiles are fetched only where something changed. Panning and zooming then
+       draw one layer with no per-frame masking. */
+    makeYearSource(Y, A, B, st) {
+      const minZ = this.minZ, T = this.T;
+      const list = B && st ? st.all.filter((c) => c.y <= Y && c.y < st.yB) : [];
+      const src = new ol.source.TileImage({
+        projection: this.proj, tileGrid: this.grid, transition: reduced() ? 0 : ZOOM.TILE_FADE_MS, wrapX: false,
+        tileUrlFunction: (tc) => (tc ? `${Y}/${minZ + tc[0]}/${tc[1]}/${tc[2]}` : undefined),
+        tileLoadFunction: (tile) => {
+          const tc = tile.getTileCoord(), dz = minZ + tc[0], x = tc[1], y = tc[2];
+          const r = Math.pow(2, this.maxZ - dz), lvl = clamp(dz - (this.maxZ - 4), 0, 4);
+          const x0 = x * T * r, y0 = y * T * r, x1 = x0 + T * r, y1 = y0 + T * r, m = 3 * r;
+          const hits = [];
+          for (const c of list) {
+            const b = this.geomOf(c, lvl).bbox;
+            if (b[2] >= x0 - m && b[0] <= x1 + m && b[3] >= y0 - m && b[1] <= y1 + m) hits.push(c);
+          }
+          const pa = this.eraTile(A, dz, x, y);
+          // keyed by the changes inside the tile, so years that reveal the same things share the composed tile
+          const p = !hits.length ? pa : this.cached(`${A}+${B}|${dz}/${x}_${y}|${sigOf(hits)}`,
+            () => Promise.all([pa, this.eraTile(B, dz, x, y).catch(() => null)]).then(([ia, ib]) => {
+              if (!ib) return ia;
+              const cv = this.composeCanvas(), cx = cv.getContext('2d');
+              const mk = this.composeCanvas(1), mx = mk.getContext('2d');
+              mx.setTransform(1, 0, 0, 1, 0, 0);
+              mx.globalCompositeOperation = 'source-over';
+              mx.clearRect(0, 0, T, T);
+              mx.setTransform(1 / r, 0, 0, 1 / r, -x0 / r, -y0 / r);
+              mx.fillStyle = mx.strokeStyle = '#000';
+              mx.lineWidth = 2 * r;
+              mx.lineJoin = 'round';
+              hits.forEach((c) => { const g = this.geomOf(c, lvl); mx.fill(g.path); mx.stroke(g.path); });
+              mx.setTransform(1, 0, 0, 1, 0, 0);
+              mx.globalCompositeOperation = 'source-in';
+              mx.drawImage(ib, 0, 0);
+              cx.setTransform(1, 0, 0, 1, 0, 0);
+              cx.globalCompositeOperation = 'source-over';
+              cx.clearRect(0, 0, T, T);
+              cx.drawImage(ia, 0, 0);
+              cx.drawImage(mk, 0, 0);
+              return cv.transferToImageBitmap ? cv.transferToImageBitmap() : this.copyCanvas(cv);
+            }));
+          p.then((im) => tile.setImage(im), () => tile.setState(3));
+        }
+      });
+      src.set('year', Y);
+      return src;
+    }
+
+    composeCanvas(i) {
+      this._cc = this._cc || [];
+      const k = i || 0;
+      if (!this._cc[k]) {
+        this._cc[k] = window.OffscreenCanvas ? new OffscreenCanvas(this.T, this.T) : Object.assign(document.createElement('canvas'), { width: this.T, height: this.T });
+      }
+      return this._cc[k];
+    }
+
+    copyCanvas(cv) {
+      const c = document.createElement('canvas');
+      c.width = cv.width; c.height = cv.height;
+      c.getContext('2d').drawImage(cv, 0, 0);
+      return c;
+    }
+
+    /* ------------------------------------------------------------------ zoom input */
+    wireZoom() {
+      const vp = this.map.getViewport();
+      vp.addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
+      // Safari reports trackpad pinch as gesture events with a running scale
+      vp.addEventListener('gesturestart', (e) => { e.preventDefault(); this._gs = e.scale || 1; }, { passive: false });
+      vp.addEventListener('gesturechange', (e) => {
+        e.preventDefault();
+        const s = e.scale || 1, r = s / (this._gs || 1);
+        this._gs = s;
+        if (r > 0) this.zoomAround(Math.log2(r) * ZOOM.SAFARI_PINCH, e.clientX, e.clientY, false);
+      }, { passive: false });
+      vp.addEventListener('gestureend', (e) => { e.preventDefault(); this._gs = null; }, { passive: false });
+    }
+
+    onWheel(e) {
+      e.preventDefault();
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16; else if (e.deltaMode === 2) dy *= 400;
+      if (!dy) return;
+      const pinch = e.ctrlKey;
+      const d = -dy * (pinch ? ZOOM.PINCH_DOUBLINGS_PER_PX : ZOOM.WHEEL_DOUBLINGS_PER_PX);
+      const notch = !pinch && (e.deltaMode !== 0 || Math.abs(dy) >= ZOOM.NOTCH_PX);
+      this.zoomAround(d, e.clientX, e.clientY, notch);
+    }
+
+    /* zoom by d doublings (+ = in) keeping the point under the cursor fixed */
+    zoomAround(d, cx, cy, smooth) {
+      const v = this.view;
+      if (!this._zooming) {
+        if (v.getAnimating()) v.cancelAnimations();
+        v.beginInteraction();
+        this._zooming = true;
+        if (this.o.onUserMove) this.o.onUserMove();
+      }
+      if (!this._vpRect) this._vpRect = this.map.getViewport().getBoundingClientRect();
+      this._zAnchor = [cx - this._vpRect.left, cy - this._vpRect.top];
+      clearTimeout(this._zEnd);
+      this._zEnd = setTimeout(() => this.endZoom(), ZOOM.END_MS + (smooth ? ZOOM.NOTCH_MS : 0));
+      if (smooth && !reduced()) {
+        this._zq = (this._zq || 0) + d;
+        if (!this._zRaf) {
+          let last = performance.now();
+          const step = (t) => {
+            const f = 1 - Math.exp(-Math.max(1, t - last) / (ZOOM.NOTCH_MS / 3));
+            last = t;
+            const dd = Math.abs(this._zq) < 0.002 ? this._zq : this._zq * f;
+            this._zq -= dd;
+            this.applyZoom(dd, this._zAnchor);
+            this._zRaf = this._zq ? requestAnimationFrame(step) : null;
+          };
+          this._zRaf = requestAnimationFrame(step);
+        }
+      } else {
+        this.applyZoom(d, this._zAnchor);
+      }
+    }
+
+    applyZoom(d, px) {
+      if (!d) return;
+      const v = this.view, res = v.getResolution(), c = v.getCenter(), sz = this.map.getSize();
+      if (!res || !c || !sz) return;
+      const anchor = [c[0] + (px[0] - sz[0] / 2) * res, c[1] - (px[1] - sz[1] / 2) * res];
+      v.adjustResolution(Math.pow(2, -d), anchor);
+    }
+
+    endZoom() {
+      if (this._zRaf) { this._zEnd = setTimeout(() => this.endZoom(), 40); return; }
+      this._zooming = false;
+      this._vpRect = null;
+      // no snapping to whole zoom levels: only an overshoot past the zoom limits eases back
+      this.view.endInteraction(ZOOM.BUTTON_MS);
     }
 
     /* ------------------------------------------------------------------ projection & view */
@@ -262,7 +475,7 @@
     zoomBy(f) {
       const v = this.view;
       v.cancelAnimations();
-      v.animate({ resolution: clamp(v.getResolution() / f, this.minRes, this.maxRes), duration: reduced() ? 0 : 280 });
+      v.animate({ resolution: clamp(v.getResolution() / f, this.minRes, this.maxRes), duration: reduced() ? 0 : ZOOM.BUTTON_MS });
     }
 
     presetTarget(p) {
@@ -431,6 +644,10 @@
       this.Y = Y;
       this.A = A;
       this.B = B;
+      this.cancelComp();
+      this._animTok = null;
+      this.useComp = false;          // live layers until the year's composite has loaded (scheduleComp)
+      this.compHidden = false;
       this.applyLayers();
       this.st = null;
       if (B) {
@@ -445,18 +662,74 @@
       if (this.Y !== Y) return;
       if (this.showChanges) await this.buildOverlay();
       this.map.render();
+      this.scheduleComp();
       if (this.o.onState) this.o.onState();
     }
 
+    /* Layers. At rest the year is the composite layer alone. While something animates (a step, a replay) or the
+       year has just changed, era A and era B are drawn live on top (B masked per frame); the composite stays
+       underneath so nothing is ever blank, and takes over once its tiles for the view have rendered. */
     applyLayers() {
+      const live = !this.useComp;
       this.eraList.forEach((e) => {
         const l = this.layers[e];
-        const on = e === this.A || e === this.B || (this.cmp && this.cmp.era === e);
-        l.setVisible(on);
-        l.setZIndex(e === this.A ? 1 : e === this.B ? 2 : 5);
+        const base = live && (e === this.A || e === this.B);
+        l.setVisible(base || !!(this.cmp && this.cmp.era === e));
+        l.setZIndex(base ? (e === this.A ? 1 : 2) : 5);
       });
+      this.comp.setVisible(!!this.comp.getSource() && !this.compHidden);
       const el = this.map.getTargetElement();
       if (el) el.dataset.base = this.A;
+    }
+
+    yearSource(Y) {
+      const key = `${Y}|${this.A}|${this.B}`;
+      let s = this.compSources.get(key);
+      if (s) { this.compSources.delete(key); this.compSources.set(key, s); return s; }
+      s = this.makeYearSource(Y, this.A, this.B, this.st);
+      this.compSources.set(key, s);
+      while (this.compSources.size > 3) {
+        const k = this.compSources.keys().next().value, old = this.compSources.get(k);
+        this.compSources.delete(k);
+        if (old !== this.comp.getSource()) old.dispose();
+      }
+      return s;
+    }
+
+    busy() { return !!(this.anim || (this.replays && this.replays.some((r) => performance.now() - r.t0 < r.dur))); }
+
+    /* a pending swap to the composite is cancelled by anything that needs the live layers (generation token) */
+    cancelComp() {
+      clearTimeout(this._compT);
+      this._cg = (this._cg || 0) + 1;
+    }
+
+    scheduleComp(ms) {
+      this.cancelComp();
+      const Y = this.Y, g = this._cg;
+      this._compT = setTimeout(() => {
+        if (g !== this._cg || this.Y !== Y || this.busy() || (this.B && !this.st)) return;
+        const src = this.yearSource(Y);
+        if (this.comp.getSource() !== src) this.comp.setSource(src);
+        this.compHidden = false;
+        this.applyLayers();
+        const swap = () => {
+          if (g !== this._cg || this.Y !== Y || this.busy() || this.comp.getSource() !== src) return;
+          this.useComp = true;
+          this.applyLayers();
+          this.map.render();
+        };
+        this.map.once('rendercomplete', swap);
+        this.map.render();
+      }, ms == null ? 220 : ms);
+    }
+
+    goLive() {
+      this.cancelComp();
+      if (!this.useComp && !this.compHidden) return;
+      this.useComp = false;
+      this.compHidden = false;
+      this.applyLayers();
     }
 
     /* everything that is revealed from era B at the current year (outside a running animation) */
@@ -530,9 +803,9 @@
     waitTiles(ms) {
       return new Promise((resolve) => {
         let done = false;
-        const fin = () => { if (!done) { done = true; this.map.un('rendercomplete', fin); resolve(); } };
+        const fin = (ev) => { if (!done) { done = true; this.map.un('rendercomplete', fin); resolve(!!ev); } };
         this.map.once('rendercomplete', fin);
-        setTimeout(fin, ms);
+        setTimeout(() => fin(null), ms);
         this.map.render();
       });
     }
@@ -553,9 +826,19 @@
       // lay out the layers: base A, B masked by the animation
       this.Y = fwd ? y0 : y1;
       this.A = A; this.B = B; this.st = st;
+      this.cancelComp();
+      this.useComp = false;
+      this.compHidden = false;
       this.applyLayers();
       this.map.render();
-      await this.waitTiles(fwd ? 700 : 1400);
+      const loaded = await this.waitTiles(fwd ? 700 : 1400);
+      this.cancelComp();
+      this.useComp = false;
+      // once the live layers have loaded, stop drawing the composite underneath for the rest of the animation
+      const tok = (this._animTok = {});
+      const hideComp = () => { if (this._animTok === tok) { this.compHidden = true; this.applyLayers(); } };
+      if (loaded) hideComp(); else this.map.once('rendercomplete', hideComp);
+      this.applyLayers();
       const T = this.lastT || this.frameT();
       const band = this.band(), tg = this.layerToggles(), vb = this.viewBox(T, 40);
       const changes = st.all.filter((c) => c.y === yc);
@@ -599,6 +882,8 @@
         const done = (skipped) => {
           clearTimeout(timer);
           if (this.anim === anim) this.anim = null;
+          if (this._animTok === tok) this._animTok = null;
+          this.compHidden = false;
           this.setSpot(false);
           // rims and labels linger a moment after the change has settled
           if (!skipped && !R) {
@@ -676,7 +961,7 @@
     }
 
     onLayerPost(id, ev) {
-      const isB = id === this.B, isA = id === this.A;
+      const isB = !this.useComp && id === this.B, isA = !this.useComp && id === this.A;
       const isCmp = this.cmp && this.cmp.era === id;
       if (!isB && !isA && !isCmp) return;
       const ctx = ev.context, cw = ctx.canvas.width, ch = ctx.canvas.height;
@@ -789,40 +1074,51 @@
     /* zoning arrival field -> small canvas (mask alpha, or the overlay: front band + wash in the new class colour) */
     drawField(ctx, c, p, mode) {
       const w = c.fw, h = c.fh;
-      if (!c._cv) {
-        c._cv = document.createElement('canvas'); c._cv.width = w; c._cv.height = h;
-        c._ov = document.createElement('canvas'); c._ov.width = w; c._ov.height = h;
-      }
-      const stamp = Math.round(p * 1000);
+      if (!c._idx) this.prepField(c);
+      const stamp = Math.round(p * 600);
       if (c._stamp !== stamp) {
         c._stamp = stamp;
-        const m = c._cv.getContext('2d').createImageData(w, h);
-        const o = c._ov.getContext('2d').createImageData(w, h);
-        const col = this.hex(this.zonAccent(c.to)), wash = this.hex(this.zonColor(c.to));
-        const t = p * 1.04, edge = 0.035, washW = 0.25;
-        const f = c.field;
-        for (let k = 0, n = w * h; k < n; k++) {
-          const v = f[k];
-          if (v === 255) continue;
-          const a = v / 254;
-          const q = k * 4;
-          const al = clamp((t - a) / edge + 0.5, 0, 1);
-          m.data[q + 3] = Math.round(al * 255);
-          const dt = t - a;
+        // only pixels whose arrival value lies in the band that changed since the last frame are rewritten
+        const t = p * 1.04, edge = 0.035, washW = 0.25, tp = c._tp;
+        const full = tp == null || p >= 1 || c._pPrev >= 1;
+        const lo = full ? 0 : Math.max(0, Math.floor((Math.min(t, tp) - washW - edge) * 254) - 1);
+        const hi = full ? 254 : Math.min(254, Math.ceil((Math.max(t, tp) + edge * 1.2) * 254) + 1);
+        c._tp = t; c._pPrev = p;
+        const md = c._m.data, od = c._o.data, idx = c._idx, start = c._start, f = c.field;
+        const col = c._col || (c._col = this.hex(this.zonAccent(c.to))), wash = c._wash || (c._wash = this.hex(this.zonColor(c.to)));
+        const fr = Math.min(255, col[0] + 70), fg = Math.min(255, col[1] + 70), fb = Math.min(255, col[2] + 70);
+        for (let i = start[lo], e = start[hi + 1]; i < e; i++) {
+          const k = idx[i], q = k * 4, a = f[k] / 254, dt = t - a;
+          md[q + 3] = Math.round(clamp(dt / edge + 0.5, 0, 1) * 255);
           if (dt > -edge && dt < edge * 1.2 && p < 1) {
-            o.data[q] = Math.min(255, col[0] + 70); o.data[q + 1] = Math.min(255, col[1] + 70); o.data[q + 2] = Math.min(255, col[2] + 70);
-            o.data[q + 3] = Math.round(255 * (1 - Math.abs(dt) / (edge * 1.2)));
+            od[q] = fr; od[q + 1] = fg; od[q + 2] = fb; od[q + 3] = Math.round(255 * (1 - Math.abs(dt) / (edge * 1.2)));
           } else if (dt >= 0 && dt < washW) {
-            o.data[q] = wash[0]; o.data[q + 1] = wash[1]; o.data[q + 2] = wash[2];
-            o.data[q + 3] = Math.round(150 * (1 - dt / washW));
-          }
+            od[q] = wash[0]; od[q + 1] = wash[1]; od[q + 2] = wash[2]; od[q + 3] = Math.round(150 * (1 - dt / washW));
+          } else od[q + 3] = 0;
         }
-        c._cv.getContext('2d').putImageData(m, 0, 0);
-        c._ov.getContext('2d').putImageData(o, 0, 0);
+        c._cv.getContext('2d').putImageData(c._m, 0, 0);
+        c._ov.getContext('2d').putImageData(c._o, 0, 0);
       }
       const sc = c.scale;
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(mode === 'mask' ? c._cv : c._ov, c.org[0], c.org[1], w * sc, h * sc);
+    }
+
+    /* field pixels bucket-sorted by arrival value (0-254), plus persistent image buffers */
+    prepField(c) {
+      const w = c.fw, h = c.fh, f = c.field, n = w * h;
+      const cnt = new Uint32Array(256);
+      for (let k = 0; k < n; k++) if (f[k] !== 255) cnt[f[k]]++;
+      const start = new Uint32Array(257);
+      for (let v = 0; v < 256; v++) start[v + 1] = start[v] + (v < 255 ? cnt[v] : 0);
+      const idx = new Uint32Array(start[255]), pos = start.slice(0, 256);
+      for (let k = 0; k < n; k++) { const v = f[k]; if (v !== 255) idx[pos[v]++] = k; }
+      c._idx = idx; c._start = start;
+      c._cv = document.createElement('canvas'); c._cv.width = w; c._cv.height = h;
+      c._ov = document.createElement('canvas'); c._ov.width = w; c._ov.height = h;
+      c._m = c._cv.getContext('2d').createImageData(w, h);
+      c._o = c._ov.getContext('2d').createImageData(w, h);
+      c._tp = null;
     }
 
     hex(h) {
@@ -940,10 +1236,25 @@
 
     /* ------------------------------------------------------------------ effects overlay (fx canvas) */
     drawFx(T) {
-      const c = this.fxCanvas, ctx = c.getContext('2d'), dpr = window.devicePixelRatio || 1;
+      const c = this.fxCanvas, dpr = window.devicePixelRatio || 1;
+      const now = performance.now();
+      if (this.fx.length && this.fx.every((f) => now >= f.t1)) this.fx = [];
+      const idle = !this.anim && !this.fx.length && !this.ledgerHover && !(this.showChanges && this.overlay);
+      if (idle) {
+        // nothing to draw: leave the (already clear) overlay canvas alone instead of clearing it every frame
+        if (this._fxDirty) {
+          const x = c.getContext('2d');
+          x.setTransform(1, 0, 0, 1, 0, 0);
+          x.clearRect(0, 0, c.width, c.height);
+          this._fxDirty = false;
+          this.flags = [];
+        }
+        return;
+      }
+      this._fxDirty = true;
+      const ctx = c.getContext('2d');
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, c.width, c.height);
-      const now = performance.now();
       const S = T.s;
       const lvl = this.level();
       ctx.setTransform(dpr * S, 0, 0, dpr * S, dpr * T.ox, dpr * T.oy);
@@ -1176,6 +1487,8 @@
       const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
       this.fx.push({ type: 'ping', x: cx, y: cy, t0: now, t1: now + 1300, color: c.kind === 'zon' ? this.zonAccent(c.to) : HOLO });
       if (c.kind === 'add') {
+        this.goLive();
+        setTimeout(() => this.scheduleComp(0), 1600);
         const layer = c.y <= this.Y && this.st && this.st.all.includes(c) ? this.B : this.A;
         this.replays = (this.replays || []).filter((r) => now - r.t0 < r.dur).concat([{ c, layer, t0: now, dur: 1400 }]);
         this.fx.push({ type: 'glow', path: this.geomOf(c, this.level()).path, t0: now, t1: now + 1400 });
@@ -1261,10 +1574,12 @@
 
     drawOverlay(ctx, px, lvl) {
       const o = this.overlay, tg = this.layerToggles();
+      const pats = {};
       const pat = (col) => {
+        if (pats[col]) return pats[col];
         const p = ctx.createPattern(this.hatch(col), 'repeat');
         if (p.setTransform) p.setTransform(new DOMMatrix().scale(px(1)));
-        return p;
+        return (pats[col] = p);
       };
       ctx.save();
       if (o.zon && tg.zoning) {
@@ -1362,6 +1677,7 @@
     /* ------------------------------------------------------------------ compare divider */
     setCompare(on, xFrac) {
       if (!on) { this.cmp = null; this.applyLayers(); this.map.render(); return; }
+      if (this.cmp && this.cmp.x !== xFrac && this.cmp.era) { this.cmp.x = xFrac; this.map.render(); return; }
       const yA = this.eraYear(this.A);
       // compare with the base era (when the year is between eras), else with the previous era
       const era = this.Y > yA ? this.A : this.eraList[this.eraList.indexOf(this.A) - 1];
@@ -1373,5 +1689,6 @@
     compareEra() { return this.cmp && this.cmp.era; }
   }
 
+  LandMap.ZOOM = ZOOM;
   window.LandMap = LandMap;
 })();

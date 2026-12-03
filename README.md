@@ -38,7 +38,7 @@ rendered at five zoom levels down to about 1.8 m per pixel (38,400 × 21,600 px 
 | | |
 |---|---|
 | Step through years | card arrows or the scrubber (bottom right), `←` / `→`, or play / pause (`Space`); dragging the scrubber is instant and the last step animates |
-| Zoom and pan | wheel, pinch, drag, double-click, `+` / `−`, `0` for the whole island, **Places** for the ten district close-ups |
+| Zoom and pan | two-finger scroll or wheel, pinch, drag (with a kinetic release), double-click, `+` / `−`, `0` for the whole island, **Places** for the ten district close-ups |
 | See what is in view | **In view** menu (top left): kinds, a year grid, and the changes in view for the year |
 | Open an event | click it in the list or on the card: the map flies there; `←` / `→` go to the next event of the same tier; `Esc` or the scrubber returns to the years |
 | Share | link button on the card: `#year=<year>` or `#event=<id>`, e.g. [`#event=2010_marina_bay_sands_opens`](https://kush0511.github.io/singapore-land-map/#event=2010_marina_bay_sands_opens) |
@@ -59,8 +59,12 @@ With `prefers-reduced-motion` the map switches instantly and outlines what chang
 5. **Deep-zoom tiles:** each era is rendered island-wide at five levels (L0 2400 px to L4 38,400 px wide) with
    less height exaggeration at each level, and cut into 512 px WebP Deep Zoom tiles.
 6. **Website** (`site/`): plain HTML, CSS and JavaScript with [OpenLayers](https://openlayers.org/) for the deep-zoom
-   tile layers. A year shows the base era with the next era masked in (canvas `destination-in` compositing in the
-   layer's `postrender`), using the renderer's yearly land, landmark silhouettes and zoning-capture fields.
+   tile layers. A year at rest is a single tile layer: each tile is the base era's tile with the next era's tile
+   drawn inside that year's changes (yearly land, landmark silhouettes), composed once when the tile loads and
+   shared between years that reveal the same things. While a change animates, both eras are drawn live with a
+   per-frame canvas mask, the zoning captures spreading along their arrival fields. Tiles are decoded and cropped
+   with `createImageBitmap`, every coarser level is preloaded so zooming never shows a blank tile, and wheel,
+   trackpad and pinch zoom are applied per event about the cursor (gains in `ZOOM` at the top of `site/assets/map.js`).
    `pipeline/mockups/v8/board/export_site.py` builds `site/data/` from the renderer's change files and the timeline.
 
 Rebuilding from scratch is documented in [`pipeline/README.md`](pipeline/README.md).
