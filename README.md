@@ -99,7 +99,9 @@ missing ones fall back to the upscaled parent level.
 ```
 
 `lonlat_to_px` maps ground lon/lat to full-resolution pyramid pixels (`px = a·lon + b·lat + c`, `py = d·lon + e·lat + f`),
-fitted from the orthographic camera (about 0.2 px error on the 2400 px frame). Change geometry in `site/data/changes/`
+fitted from the orthographic camera (about 0.2 px error on the 2400 px frame). An era may also carry
+`lonlat_to_px_quadratic` (`{"coef": [[6], [6]], "terms": ["lon", "lat", "1", "lon^2", "lon*lat", "lat^2"]}`), which is used instead
+when present. Change geometry in `site/data/changes/`
 is either lon/lat (`"space": "lonlat"`) or pixels of a given frame width (`"space": "px"`, `"px_width"`).
 
 ## Add or improve a landmark

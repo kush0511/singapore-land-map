@@ -135,8 +135,16 @@
 
     /* ------------------------------------------------------------------ projection */
     px(lon, lat, era) {
-      const M = this.E[era || this.era || this.eraList[0]].lonlat_to_px;
-      const k = this.W / this.E[era || this.era || this.eraList[0]].width;
+      const e = this.E[era || this.era || this.eraList[0]];
+      const k = this.W / e.width;
+      const Q = e.lonlat_to_px_quadratic;
+      if (Q && Q.coef) {
+        // terms: lon, lat, 1, lon^2, lon*lat, lat^2 (more exact than the affine at deep zoom)
+        const t = [lon, lat, 1, lon * lon, lon * lat, lat * lat];
+        const f = (c) => c.reduce((s, v, i) => s + v * t[i], 0);
+        return [f(Q.coef[0]) * k, f(Q.coef[1]) * k];
+      }
+      const M = e.lonlat_to_px;
       return [(M[0][0] * lon + M[0][1] * lat + M[0][2]) * k, (M[1][0] * lon + M[1][1] * lat + M[1][2]) * k];
     }
 
