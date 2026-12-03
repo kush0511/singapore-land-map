@@ -53,9 +53,10 @@ else
 fi
 touch "$PAGES/.nojekyll"
 git -C "$PAGES" add -A
-CHANGED="$(git -C "$PAGES" status --porcelain | wc -l | tr -d ' ')"
-git -C "$PAGES" status --porcelain | awk '{print $1}' | sort | uniq -c | sed 's/^/  /'
-git -C "$PAGES" status --porcelain | head -20 | sed 's/^/  /'
+ST="$(git -C "$PAGES" status --porcelain)"
+CHANGED="$(printf '%s' "$ST" | grep -c . || true)"
+printf '%s\n' "$ST" | awk 'NF {print $1}' | sort | uniq -c | sed 's/^/  /'
+printf '%s\n' "$ST" | awk 'NR <= 20' | sed 's/^/  /'
 if [ "$CHANGED" = 0 ]; then echo "nothing changed; gh-pages left as is"; exit 0; fi
 if [ "$DRY" = 1 ]; then echo "dry run: $CHANGED paths would change"; git -C "$PAGES" reset -q; exit 0; fi
 
