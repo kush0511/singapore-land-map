@@ -1,6 +1,6 @@
 # build outputs and local data (see pipeline/README.md for how to fetch / rebuild)
 build/
-site/tiles/
+site/tiles
 .venv/
 __pycache__/
 *.pyc

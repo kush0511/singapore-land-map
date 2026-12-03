@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Singapore, Moving Day: an illustrated map of changing land use, 2003 to the 2050s</title>
-<meta name="description" content="An illustrated, zoomable picture map of how Singapore's land and land use changed from 2003 to today, and what is planned to the 2050s: 458 dated changes, reclaimed coastlines, URA Master Plan zoning and 323 modelled landmarks.">
+<meta name="description" content="An illustrated, zoomable picture map of how Singapore's land and land use changed from 2003 to today, and what is planned to the 2050s: year by year: reclaimed land, new and lost landmarks, URA Master Plan zoning and 323 modelled landmarks.">
 <meta property="og:title" content="Singapore, Moving Day: an illustrated map of changing land use">
-<meta property="og:description" content="Step through 458 changes to Singapore's land, from 2003 to the plans for the 2050s, on a zoomable illustrated map.">
+<meta property="og:description" content="Watch Singapore's land change year by year, from 2003 to the plans for the 2050s, on a zoomable illustrated map.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/og-island-2025.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,11 +22,14 @@
   <div id="map" role="region" aria-label="Zoomable picture map of Singapore"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="pins"></div>
+  <div id="flags"></div>
 
-  <nav id="menu" aria-label="History of changes">
+  <div id="chev" aria-label="Changes outside the view"></div>
+
+  <nav id="menu" aria-label="Changes in view">
     <button type="button" id="menuToggle" aria-expanded="true" aria-controls="menuBody">
       <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>
-      <span class="mono-cap">History</span>
+      <span class="mono-cap">In view</span>
       <span id="menuYear" class="menu-year"></span>
       <span id="menuCount" class="menu-count"></span>
     </button>
@@ -39,9 +42,14 @@
       <button type="button" id="keyToggle" class="key-toggle" aria-expanded="false" aria-controls="keyBody">Key</button>
     </div>
     <div id="keyBody" class="key-body"></div>
-    <div class="key-actions">
-      <button type="button" id="changesToggle" class="chip" aria-pressed="false">Show changes</button>
-      <button type="button" id="compareToggle" class="chip" aria-pressed="false" title="Drag a divider to compare with the previous era">Compare</button>
+    <div id="ledger" class="ledger" hidden></div>
+    <div class="key-actions" role="group" aria-label="What the map highlights">
+      <button type="button" id="changesToggle" class="chip" aria-pressed="false" title="Outline what changed since the last Master Plan">Show changes</button>
+      <span class="layer-tg" role="group" aria-label="Change layers">
+        <button type="button" class="chip tg" data-tg="land" aria-pressed="true">Land</button><button type="button" class="chip tg" data-tg="zoning" aria-pressed="true">Zoning</button><button type="button" class="chip tg" data-tg="buildings" aria-pressed="false">Buildings</button>
+        <button type="button" id="tgReset" class="chip-link" hidden title="Let the zoom level choose the layers again">auto</button>
+      </span>
+      <button type="button" id="compareToggle" class="chip" aria-pressed="false" title="Drag a divider to compare with the earlier map">Compare</button>
     </div>
   </div>
 
@@ -52,16 +60,25 @@
     </button>
   </div>
 
-  <section id="card" aria-live="polite" aria-label="Current change">
-    <div class="card-top"><span id="stamp" class="stamp"></span><span id="cdate" class="cdate"></span></div>
-    <h1 id="ctitle"></h1>
-    <p id="cline"></p>
-    <span id="cmeta" class="cmeta"></span>
+  <section id="card" aria-label="Year and change details">
+    <div class="card-top"><span id="stamp" class="stamp"></span><span id="cdate" class="cdate"></span>
+      <button type="button" id="back" class="back" hidden>↩ Back to your view</button></div>
+    <div id="cbody" aria-live="polite">
+      <h1 id="ctitle"></h1>
+      <p id="cline"></p>
+      <span id="cmeta" class="cmeta"></span>
+      <ul id="centries" class="entries" aria-label="Changes in view this year"></ul>
+    </div>
+    <div class="scrub">
+      <label for="scrubber" class="sr">Year</label>
+      <input type="range" id="scrubber" min="0" max="1" step="1" value="0">
+      <div id="ticks" class="ticks" aria-hidden="true"></div>
+    </div>
     <div class="card-ctl">
-      <button type="button" id="prev" class="btn" aria-label="Previous change"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" id="play" class="btn-play" aria-label="Play through the changes"><span id="icPlay"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg></span><span id="icPause" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></span></button>
-      <button type="button" id="next" class="btn" aria-label="Next change"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" id="share" class="btn btn-share" aria-label="Copy a link to this change" title="Copy a link to this change"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <button type="button" id="prev" class="btn" aria-label="Previous year"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="play" class="btn-play" aria-label="Play through the years"><span id="icPlay"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg></span><span id="icPause" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></span></button>
+      <button type="button" id="next" class="btn" aria-label="Next year"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" id="share" class="btn btn-share" aria-label="Copy a link to this view" title="Copy a link"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <span id="pos" class="pos"></span>
     </div>
   </section>

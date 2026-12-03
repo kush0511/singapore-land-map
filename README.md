@@ -5,27 +5,31 @@
 [![The whole island in 2025 on the Moving Day map, with the history menu, key and event card](docs/screenshot.jpg)](https://kush0511.github.io/singapore-land-map/)
 
 A zoomable, illustrated picture map of how Singapore's land changed from 2003 to today, and what is planned up to
-the 2050s. Step through **458 dated changes** (new land, new towns, rail lines, landmarks opening or being
-demolished, zoning moving from one use to another) on a 2.5D cel-shaded map with **323 modelled landmarks**,
-URA Master Plan zoning for each edition, and satellite-derived coastlines for every year.
-
-> **Status: deep-zoom tiles coming.** The map currently runs on temporary image pyramids cut from the 2400 px
-> renders, so close zooms are soft. Higher-resolution pyramids are being rendered and will replace them in place
-> (same manifest format, no code change).
+the 2050s. Scrub year by year through **572 dated changes** (new land, new towns, rail lines and stations, landmarks
+opening or being demolished, zoning moving from one use to another) on a 2.5D cel-shaded map with **323 modelled
+landmarks**, URA Master Plan zoning for each edition, and satellite-derived coastlines for every year. The island is
+rendered at five zoom levels down to about 1.8 m per pixel (38,400 × 21,600 px per era).
 
 ## What it shows
 
 - **Seven eras of the whole island:** 2003, 2008, 2014, 2019 and 2025 as built, and 2030 and the 2040s–50s as
   planned. Ground colour is the URA Master Plan land use of that edition; white models and blueprint-white land
   are plans.
-- **458 changes** from a researched timeline (320 dated events, 2003–2026) and the catalogue's future projects
-  (138; undated plans are grouped as "2040s–50s").
-- **Visible transitions.** Changing era does not crossfade. The old coastline stays as a dashed ghost line, new
-  land fills in year by year and sweeps out from the old shore with a sand highlight and a "+N ha · years" label,
-  new landmarks rise, demolished ones fade to a dashed outline, and zoning changes flash in the new class colour.
-  Stepping to an event highlights exactly its change and frames it.
-- **Show changes** overlays what differs from the previous era (land added, new landmarks, demolished, zoning
-  changed). **Compare** adds a divider you can drag between two eras.
+- **572 changes** in three tiers (51 headline, 155 notable, 366 local), from a researched timeline and the
+  catalogue's future projects. Undated plans are grouped as "2040s–50s". Each tier shows from a zoom band up:
+  island, district or local. Policy events appear only in the story.
+- **True year-by-year state.** Every year from 2003 to 2030 is its own map: the latest rendered era, with the next
+  era's pixels revealed inside that year's new land and the silhouettes of what opened by then. Zoning switches at
+  Master Plan years.
+- **Two-phase reveal.** Stepping a year never moves the camera. What is about to change first shows as a red
+  hologram, with pings and edge arrows for changes outside the view. Then it materialises: buildings rise behind a
+  scan line, new land sweeps out from the old shore with a "+N ha · year" label, zoning spreads across each parcel
+  from the side it was captured from, and demolitions leave a dashed ghost. Going back plays it in reverse.
+- **Story mode.** Clicking an event flies to it and plays its change. "Back to your view" returns you to where you
+  were.
+- **Show changes** outlines everything since the last Master Plan, with "■ A → ■ B · N ha" flags on the biggest
+  zoning changes and a ledger in the key. **Land / Zoning / Buildings** toggles follow the zoom band until you set
+  them. **Compare** adds a divider you can drag to the earlier map.
 - A **landmark library** (`/library`) with all 323 models, and an **about page** (`/about`) on method, caveats and
   sources.
 
@@ -33,13 +37,13 @@ URA Master Plan zoning for each edition, and satellite-derived coastlines for ev
 
 | | |
 |---|---|
-| Step through changes | card arrows (bottom right), `←` / `→`, or play / pause (`Space`) |
+| Step through years | card arrows or the scrubber (bottom right), `←` / `→`, or play / pause (`Space`); dragging the scrubber is instant and the last step animates |
 | Zoom and pan | wheel, pinch, drag, double-click, `+` / `−`, `0` for the whole island, **Places** for the ten district close-ups |
-| Filter and jump | **History** menu (top left): kinds, years `'03`…`'27`, 2028–30, 2030s, 2040s–50s |
-| Share a change | link button on the card, or any `#event=<id>` URL, e.g. [`#event=2010_marina_bay_sands_opens`](https://kush0511.github.io/singapore-land-map/#event=2010_marina_bay_sands_opens) |
-| Skip an animation | `Esc`, or click the map |
+| See what is in view | **In view** menu (top left): kinds, a year grid, and the changes in view for the year |
+| Open an event | click it in the list or on the card: the map flies there; `←` / `→` go to the next event of the same tier; `Esc` or the scrubber returns to the years |
+| Share | link button on the card: `#year=<year>` or `#event=<id>`, e.g. [`#event=2010_marina_bay_sands_opens`](https://kush0511.github.io/singapore-land-map/#event=2010_marina_bay_sands_opens) |
 
-Transitions respect `prefers-reduced-motion` (everything switches instantly).
+With `prefers-reduced-motion` the map switches instantly and outlines what changed instead of animating it.
 
 ## How it's built
 
@@ -52,9 +56,12 @@ Transitions respect `prefers-reduced-motion` (everything switches instantly).
    plus 158 OSM / Overture footprint models.
 4. **Rendering:** each view is assembled into one mesh and rendered in Blender (orthographic camera, cel shader, ink
    pass). A QA gate checks every render against that year's land mask, the catalogue and the timeline.
-5. **Website** (`site/`): plain HTML, CSS and JavaScript with [OpenLayers](https://openlayers.org/) for the deep-zoom
-   tile layers. Transitions are polygon masks (canvas `destination-in` compositing in each era layer's
-   `postrender`) driven by change geometry projected with each view's camera.
+5. **Deep-zoom tiles:** each era is rendered island-wide at five levels (L0 2400 px to L4 38,400 px wide) with
+   less height exaggeration at each level, and cut into 512 px WebP Deep Zoom tiles.
+6. **Website** (`site/`): plain HTML, CSS and JavaScript with [OpenLayers](https://openlayers.org/) for the deep-zoom
+   tile layers. A year shows the base era with the next era masked in (canvas `destination-in` compositing in the
+   layer's `postrender`), using the renderer's yearly land, landmark silhouettes and zoning-capture fields.
+   `pipeline/mockups/v8/board/export_site.py` builds `site/data/` from the renderer's change files and the timeline.
 
 Rebuilding from scratch is documented in [`pipeline/README.md`](pipeline/README.md).
 
@@ -64,45 +71,36 @@ Rebuilding from scratch is documented in [`pipeline/README.md`](pipeline/README.
 |---|---|
 | `site/` | the static site (map, `library/`, `about/`, `data/`, `img/`, `assets/`) |
 | `tools/make_tiles.py` | cuts DZI pyramids + `tiles/manifest.json` from flat renders |
-| `tools/build_dist.sh` | assembles `site/` + a tiles folder into `build/dist` |
-| `tools/deploy_pages.sh` | publishes `build/dist` to the `gh-pages` branch (one orphan commit, so tiles never pile up in history) |
+| `tools/build_dist.sh` | assembles `site/` + a tiles folder into `build/dist` (incremental rsync) |
+| `tools/deploy_pages.sh` | publishes `build/dist` to the `gh-pages` branch as one parentless commit, so tiles never pile up in history. It keeps a checkout in `build/pages` and syncs by checksum, so only changed files are uploaded; `--only <path>` limits the sync to named paths, `--dry-run` lists the changes |
 | `pipeline/` | the renderer, landmark specs, QA gate, exporters, research catalogue and notes |
 
 ### Run locally
 
 ```sh
-uv run --with pillow python tools/make_tiles.py --renders <folder with v8_island_<era>.png> --out build/tiles
-tools/build_dist.sh build/tiles build/dist
-python3 -m http.server 8000 --directory build/dist     # http://localhost:8000
+tools/build_dist.sh <renderer tiles folder> build/dist
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build/dist     # http://localhost:8000
 ```
+
+`tools/make_tiles.py` can cut quick pyramids from flat renders (`--renders <folder with v8_island_<era>.png>`) if
+you do not have the renderer's tiles.
 
 The image pyramids are not in the `main` branch; they are deployed with the site on `gh-pages`.
 
-### Tile manifest (`tiles/manifest.json`)
+### Tiles and projection
 
-One Deep Zoom (DZI) pyramid per era: 512 px WebP tiles, overlap 0, edge tiles cropped. Levels deeper than
-`levels.full_max` may be sparse; the tiles present are listed in `sparse_index` (`{"<level>": ["x_y", ...]}`), and
-missing ones fall back to the upscaled parent level.
+One Deep Zoom (DZI) pyramid per era (`tiles/<era>/<era>.dzi`, `tiles/<era>/<era>_files/<level>/<x>_<y>.webp`):
+512 px WebP tiles with a 1 px overlap, complete at every level (no sparse tiles). All eras share one size
+(38,400 × 21,600 px at DZI level 16) and one projection. Our levels L0–L4 are DZI levels 12–16; lower DZI levels
+are downsampled from L0. `tiles/manifest.json` lists the eras and per-level sizes, metres per pixel, height
+exaggeration and landmark plan scales. `tiles/projection.json` maps ground to full-resolution pixels:
+`lonlat_to_px_quadratic` (terms `lon, lat, 1, lon², lon·lat, lat²`), an affine fallback, and SVY21 (EPSG:3414)
+matrices both ways. Heights shift upward on screen by `top_dy_full_px_per_m` for each level, so ground pins use the
+ground point and lift by the level's offset.
 
-```json
-{
-  "version": 1, "tile_size": 512, "overlap": 0, "format": "webp",
-  "eras": [{
-    "id": "2014", "label": "2014", "year": 2014, "master_plan": "MP2014",
-    "dzi": "2014/2014.dzi", "tiles": "2014/2014_files/{level}/{x}_{y}.webp",
-    "width": 2400, "height": 1350,
-    "levels": {"min": 0, "full_max": 12, "max": 12}, "sparse_index": null,
-    "lonlat_to_px": [[a, b, c], [d, e, f]],
-    "camera": {"lon": 103.843, "lat": 1.352, "width_m": 68000, "elev_deg": 40, "azim_deg": -25}
-  }]
-}
-```
-
-`lonlat_to_px` maps ground lon/lat to full-resolution pyramid pixels (`px = a·lon + b·lat + c`, `py = d·lon + e·lat + f`),
-fitted from the orthographic camera (about 0.2 px error on the 2400 px frame). An era may also carry
-`lonlat_to_px_quadratic` (`{"coef": [[6], [6]], "terms": ["lon", "lat", "1", "lon^2", "lon*lat", "lat^2"]}`), which is used instead
-when present. Change geometry in `site/data/changes/`
-is either lon/lat (`"space": "lonlat"`) or pixels of a given frame width (`"space": "px"`, `"px_width"`).
+`site/data/` holds the site's own exports: `views.json` (eras, years, presets, projection), `events.json` (the
+timeline with tier, zoom band, group and parent links), and `changes/` (per-step yearly land, landmark silhouettes,
+the safety-mask pixels, and the renderer's zoning-capture files with their arrival fields).
 
 ## Add or improve a landmark
 
@@ -139,8 +137,8 @@ texts are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), subject to 
 - **Land area differs from SLA's.** The masks count land when it is physically there (including unsurveyed fill and
   enclosed reservoirs), so they run 16–27 km² above SLA's registered area, mostly from registration lag.
 - Master Plan zoning is planned use; a few known mismatches are drawn as they are on the ground.
-- Change geometry used by the transitions is currently derived from the coastline masks, Master Plan change patches
-  and landmark anchors; landmark silhouettes are approximated by boxes.
+- Between rendered eras, a year's state is assembled from the next era's pixels inside that year's land and
+  landmark silhouettes; ordinary buildings switch at the next rendered era.
 - The map is illustrative, not a survey map.
 
 ## Related
