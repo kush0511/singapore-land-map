@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Singapore, Moving Day</title>
+<meta name="description" content="How the Singapore Moving Day picture map was made: a research catalogue, URA Master Plan zoning per edition, satellite coastlines, OpenStreetMap 3D buildings and 165 hand-modelled landmarks rendered in Blender. Sources, licences and caveats.">
+<meta property="og:image" content="../img/og-island-2025.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233FA4CC'/%3E%3Cpath d='M6 18c4-5 9-6 13-4s5 1 7-1v6c-2 2-5 3-8 2s-8-1-12 1z' fill='%23F7D58B' stroke='%231E2B3C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Singapore, Moving Day</a>
+  <nav aria-label="Site"><a class="navl" href="../">Map</a><a class="navl" href="../library/">Library</a><a class="navl" href="./" aria-current="page">About</a></nav>
+</header>
+<main class="prose">
+  <h1>Singapore, Moving Day</h1>
+  <p class="lede">An illustrated, zoomable picture map of how Singapore's land changed from 2003 to today, and what is planned up to the 2050s. You can scrub year by year through 572 dated changes: new land, new towns, rail lines and stations, landmarks that opened or were demolished, and zoning that moved from one use to another.</p>
+  <p><a class="cta" href="../">Open the map</a></p>
+  <figure class="fig"><img src="../img/views/v8_island_2025-1200.webp" alt="The whole island in 2025, drawn as a 2.5D picture map with coloured zoning, buildings, trees and landmark models" width="1200" height="675" loading="lazy"></figure>
+
+  <h2>How to use it</h2>
+  <ul>
+    <li><b>Scrub through the years</b> with the arrows or the scrubber on the card (bottom right), the <code>←</code> / <code>→</code> keys, or <b>play</b> (<code>Space</code>). The camera stays where you put it. What is about to change in view lights up as a red hologram, then materialises: buildings rise, new land sweeps out from the old shore, zoning spreads across each parcel, demolished buildings leave a dashed ghost. Arrows at the edge point to changes outside the view.</li>
+    <li><b>Zoom and pan</b> freely: wheel, pinch, drag, double-click, the <code>+</code> / <code>−</code> buttons and keys, <code>0</code> for the whole island, or the <b>Places</b> list (the ten district close-ups). Zooming in brings in smaller changes: headline changes show island-wide, notable ones at district zoom, local ones (stations, single buildings) up close.</li>
+    <li><b>In view</b> (top left) lists the changes in view for the year, filters by kind and jumps to a year. Click a change to open its story: the map flies there and plays it. <code>←</code> / <code>→</code> then go to the next change of the same rank, and <b>Back to your view</b> returns you.</li>
+    <li><b>Show changes</b> (in the key) outlines everything since the last Master Plan, flags the biggest zoning changes and lists them in a ledger. <b>Land</b>, <b>Zoning</b> and <b>Buildings</b> choose what is highlighted; they follow the zoom until you set them. <b>Compare</b> adds a divider you can drag to the earlier map.</li>
+    <li>Every year and change has its own link, for example <a href="../#event=2010_marina_bay_sands_opens"><code>#event=2010_marina_bay_sands_opens</code></a>. The link button on the card copies it.</li>
+  </ul>
+
+  <h2>How it was made</h2>
+  <ol>
+    <li><b>Research catalogue.</b> A catalogue of 350 places (landmarks, projects, reclamation areas and districts) and a timeline of dated events with sources, ranked into three tiers (51 headline, 155 notable, 366 local, including rail stations) and grouped where one project has several steps. Plans with no announced date are grouped as "2040s–50s".</li>
+    <li><b>Land use.</b> URA Master Plan land use for each edition (2003, 2008, 2014, 2019 and 2025), harmonised into 14 groups and drawn as the ground colour of each era. The 2030 and 2040s–50s maps use MP2025 with the planned projects added.</li>
+    <li><b>Coastlines.</b> One land mask per year from 2003 to 2025, built from Landsat and Sentinel-2 water-frequency composites and blended with SLA's National Map outline. They are published separately as the <a href="https://github.com/kush0511/singapore-historic-coastlines">Singapore historic coastlines dataset</a>. Future reclamation (Long Island, southern Tekong, the Western Island merger) comes from traced public plans.</li>
+    <li><b>Buildings and trees.</b> OpenStreetMap 3D buildings, with Overture Maps heights where OSM has none, on one honest vertical scale per view. Trees come from ESA WorldCover 2021.</li>
+    <li><b>Landmarks.</b> 323 models: 165 hand-written model specs (small Python files describing each building's form from photos, drawings and published dimensions), plus 158 from OpenStreetMap / Overture 3D footprints and simple massing. White models are plans. On the whole-island view landmark footprints are enlarged so they read; heights stay true.</li>
+    <li><b>Rendering.</b> Each view is assembled into a single mesh and rendered in Blender with an orthographic camera looking north-north-west at 40–42°, a cel shader and an ink pass. The whole island is drawn for seven eras at five zoom levels, down to about 1.8 m per pixel, with less height exaggeration as you zoom in.</li>
+    <li><b>QA gate.</b> An automated check compares every render with the land mask of its year and the catalogue. It looks for phantom or detached land, holes, landmarks off land or in the wrong year, pins more than a set distance from their linked places, and must-show landmarks that are missing. All 27 renders pass with no failures.</li>
+    <li><b>This website.</b> A static site: <a href="https://openlayers.org/">OpenLayers</a> shows one image pyramid per era in image-pixel space. A year between two rendered eras is the earlier era with the later one revealed inside that year's new land and the silhouettes of what had opened. Zoning changes spread across each parcel along a precomputed arrival field, starting from the neighbouring land of the new use or the nearest road.</li>
+  </ol>
+  <p>The code, the landmark specs, the research catalogue and the notes are on <a href="https://github.com/kush0511/singapore-land-map">GitHub</a>, so you can rebuild the map or improve a landmark.</p>
+
+  <h2>Caveats</h2>
+  <ul>
+    <li><b>Era buildings are a proxy.</b> OpenStreetMap shows today's buildings. Earlier eras filter them by Master Plan zoning, the land of that year, and the catalogue's opening and demolition years. Ordinary buildings that came and went between editions are not tracked one by one.</li>
+    <li><b>Some landmark forms are estimated</b> from photos and published figures. Plans and unbuilt projects are drawn as white models with approximate shapes.</li>
+    <li><b>Undated plans</b> (no announced completion year) are grouped as "2040s–50s, date not announced".</li>
+    <li><b>Land area is not SLA's figure.</b> The coastline masks count land when it is physically there, including fill not yet surveyed, and they count enclosed reservoirs as land. They run about 16–27 km² above SLA's registered land area, mostly because of registration lag. See the coastline dataset for the year-by-year breakdown.</li>
+    <li>Master Plan zoning shows planned use, not always what is on the ground. A few known mismatches (Paya Lebar Air Base, Kranji Racecourse, the city port terminals, Sembawang Shipyard) are drawn as they really are until they change.</li>
+    <li>Johor is drawn faded, without zoning or buildings, as neighbouring land.</li>
+    <li>The picture is illustrative. It is not a survey map: do not measure from it.</li>
+  </ul>
+
+  <h2 id="sources">Sources and licences</h2>
+  <table>
+    <thead><tr><th>Data</th><th>Used for</th><th>Licence and attribution</th></tr></thead>
+    <tbody>
+      <tr><td>OpenStreetMap</td><td>3D buildings, names, footprints, island reference outline</td><td>© OpenStreetMap contributors, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a>. The renders are Produced Works from OSM data (<a href="https://www.openstreetmap.org/copyright">openstreetmap.org/copyright</a>).</td></tr>
+      <tr><td>Overture Maps Foundation, buildings theme</td><td>building heights and footprints where OSM has none</td><td>© OpenStreetMap contributors, Overture Maps Foundation. <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a> (<a href="https://docs.overturemaps.org/attribution/">attribution</a>).</td></tr>
+      <tr><td>URA Master Plan 2003, 2008 (amended), 2014, 2019 and 2025 (amended) land use</td><td>zoning colours of each era, zoning-change outlines</td><td>Urban Redevelopment Authority via <a href="https://data.gov.sg/">data.gov.sg</a>, <a href="https://data.gov.sg/open-data-licence">Singapore Open Data Licence v1.0</a>. Contains information from the Master Plan Land Use layers accessed in December 2026 from data.gov.sg.</td></tr>
+      <tr><td>SLA National Map Polygon</td><td>stable coastline, Johor outline</td><td>Singapore Land Authority via data.gov.sg, Singapore Open Data Licence v1.0. Contains information from National Map Polygon accessed on 2 Dec 2026 from data.gov.sg.</td></tr>
+      <tr><td>Landsat 5, 7, 8 and 9 (Collection 2 Level-2)</td><td>yearly coastlines 2003–2025</td><td>Courtesy of the U.S. Geological Survey (public domain).</td></tr>
+      <tr><td>Sentinel-2 L2A</td><td>yearly coastlines 2015–2025</td><td>Contains modified Copernicus Sentinel data 2015–2026.</td></tr>
+      <tr><td>ESA WorldCover 2021</td><td>trees and mangroves</td><td>© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</td></tr>
+      <tr><td>Historic coastlines dataset</td><td>land masks and reclamation patches</td><td><a href="https://github.com/kush0511/singapore-historic-coastlines">kush0511/singapore-historic-coastlines</a>, CC BY 4.0, built from the sources above.</td></tr>
+      <tr><td>Timeline sources</td><td>event dates and summaries</td><td>Each change links its main source on the card ("source"). All sources are in the catalogue (<code>source_urls</code>) in the repository.</td></tr>
+      <tr><td>Fonts, map library</td><td>this website</td><td>Bricolage Grotesque and DM Mono (SIL Open Font License, via Google Fonts). OpenLayers (BSD 2-Clause).</td></tr>
+    </tbody>
+  </table>
+  <p>Code is MIT-licensed. The renders, change geometry and texts are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, subject to the upstream attributions above. The renders are Produced Works from ODbL data, so if you reuse them, credit "© OpenStreetMap contributors" as well as this project.</p>
+</main>
+</body>
+</html>
