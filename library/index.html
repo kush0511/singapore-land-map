@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landmark library · Singapore, Moving Day</title>
+<meta name="description" content="323 Singapore landmarks modelled for the Moving Day picture map: 165 hand-modelled specs plus OpenStreetMap and Overture 3D buildings, rendered in Blender in a 2.5D cel style.">
+<meta property="og:image" content="https://kush0511.github.io/singapore-land-map/img/og-island-2025.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%233FA4CC'/%3E%3Cpath d='M6 18c4-5 9-6 13-4s5 1 7-1v6c-2 2-5 3-8 2s-8-1-12 1z' fill='%23F7D58B' stroke='%231E2B3C' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/page.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../">Singapore, Moving Day</a>
+  <span class="mono">323 3D models · 165 hand-modelled specs · 158 from OpenStreetMap / Overture 3D · white = planned</span>
+  <nav aria-label="Site"><a class="navl" href="../">Map</a><a class="navl" href="./" aria-current="page">Library</a><a class="navl" href="../about/">About</a></nav>
+</header>
+<main>
+  <div class="tabs" role="tablist" aria-label="Library views">
+    <button type="button" class="tab" role="tab" id="t-lm" aria-controls="p-lm" aria-selected="true">Landmarks</button>
+    <button type="button" class="tab" role="tab" id="t-sheets" aria-controls="p-sheets" aria-selected="false">Contact sheets</button>
+    <button type="button" class="tab" role="tab" id="t-views" aria-controls="p-views" aria-selected="false">Map views</button>
+  </div>
+
+  <section id="p-lm" class="panel" role="tabpanel" aria-labelledby="t-lm">
+    <div class="tools">
+      <label class="sr" for="q" style="position:absolute;left:-9999px">Search landmarks</label>
+      <input type="search" id="q" placeholder="Search 323 landmarks: name, district, year…" autocomplete="off">
+      <span id="count" class="mono" aria-live="polite"></span>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="p-sheets" class="panel" role="tabpanel" aria-labelledby="t-sheets" hidden>
+    <p class="mono">Each landmark's hero view (true proportions) and map-camera view (in context, as drawn on the map), with its name and year. Seven sheets.</p>
+    <div class="tabs" role="group" aria-label="Contact sheet" id="sheetTabs"></div>
+    <div class="sheet"><img id="sheetImg" alt="" loading="lazy" decoding="async"></div>
+  </section>
+
+  <section id="p-views" class="panel" role="tabpanel" aria-labelledby="t-views" hidden>
+    <p class="mono">The 27 flat renders: the whole island in seven eras (2003, 2008, 2014, 2019, 2025, 2030 and the 2040s–50s plans) and ten district close-ups, today and planned. The map's zoom presets use the same district framings.</p>
+    <div id="views" class="views"></div>
+  </section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-head"><h2 id="dlgTitle"></h2><span id="dlgMeta" class="mono"></span><button type="button" class="close" aria-label="Close" id="dlgClose">×</button></div>
+  <img id="dlgImg" alt="">
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const MODEL = { spec: 'hand-modelled spec', osm: 'OpenStreetMap 3D', overture: 'Overture footprint', massing: 'massing block', ground: 'ground drawing' };
+  const STATUS = { existing: '', planned: 'planned', under_construction: 'under construction', announced: 'announced', study: 'under study', demolished: 'demolished', on_hold: 'on hold', completed_recently: 'recently completed', closed: 'closed' };
+  const tabs = [...document.querySelectorAll('.tab[role=tab]')];
+  function show(id) {
+    tabs.forEach((t) => { const on = t.id === id; t.setAttribute('aria-selected', String(on)); $('#' + t.getAttribute('aria-controls')).hidden = !on; });
+    history.replaceState(null, '', '#' + id.slice(2));
+    if (id === 't-sheets') pickSheet(curSheet);
+    if (id === 't-views') buildViews();
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => show(t.id)));
+  document.querySelector('[role=tablist]').addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    n.focus(); show(n.id);
+  });
+
+  // landmarks grid
+  let LM = [];
+  const getJSON = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  getJSON('../data/landmarks.json').then((d) => {
+    LM = d.map((x) => Object.assign(x, { hay: `${x.name} ${x.id} ${x.district} ${x.y || ''} ${x.cat} ${x.status}`.toLowerCase() }));
+    render();
+  }).catch(() => { $('#count').textContent = 'Could not load the landmark list. Please reload the page.'; });
+  function render() {
+    const q = $('#q').value.trim().toLowerCase();
+    const list = q ? LM.filter((x) => q.split(/\s+/).every((w) => x.hay.includes(w))) : LM;
+    $('#count').textContent = `${list.length} of ${LM.length}`;
+    $('#grid').innerHTML = list.map((x) => {
+      const st = STATUS[x.status] || '';
+      return `<button type="button" class="lm" data-id="${esc(x.id)}"><img src="../img/landmarks/thumb/${esc(x.id)}.webp" alt="" loading="lazy" decoding="async" width="400" height="300">` +
+        `<span class="cap"><span class="nm">${esc(x.name)}</span><span class="mono">${x.y ? esc(x.y) + ' · ' : ''}${esc(x.district || '')}${st ? ' · <span class="plan-tag">' + esc(st) + '</span>' : ''}</span></span></button>`;
+    }).join('');
+  }
+  $('#q').addEventListener('input', render);
+  $('#grid').addEventListener('click', (e) => {
+    const b = e.target.closest('.lm');
+    if (!b) return;
+    const x = LM.find((y) => y.id === b.dataset.id);
+    $('#dlgTitle').textContent = x.name;
+    $('#dlgMeta').textContent = [x.y, x.district, MODEL[x.model] || x.model].filter(Boolean).join(' · ');
+    $('#dlgImg').src = `../img/landmarks/sheet/${x.id}.webp`;
+    $('#dlgImg').alt = `Preview sheet for ${x.name}: hero view, map camera view, plan and elevations`;
+    $('#dlg').showModal();
+  });
+  $('#dlgClose').addEventListener('click', () => $('#dlg').close());
+  $('#dlg').addEventListener('click', (e) => { if (e.target === $('#dlg')) $('#dlg').close(); });
+
+  // contact sheets
+  let curSheet = 1;
+  $('#sheetTabs').innerHTML = [1, 2, 3, 4, 5, 6, 7].map((i) => `<button type="button" class="tab" data-s="${i}" aria-pressed="false">Sheet ${i}</button>`).join('');
+  $('#sheetTabs').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) pickSheet(+b.dataset.s); });
+  function pickSheet(i) {
+    curSheet = i;
+    document.querySelectorAll('#sheetTabs .tab').forEach((b) => { const on = +b.dataset.s === i; b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-selected', String(on)); });
+    $('#sheetImg').src = `../img/library/library_${i}.webp`;
+    $('#sheetImg').alt = `Landmark model library, sheet ${i} of 7: hero and map views with name and year`;
+  }
+
+  // map views
+  let viewsBuilt = false;
+  function buildViews() {
+    if (viewsBuilt) return;
+    viewsBuilt = true;
+    getJSON('../data/views.json').then((v) => {
+      $('#views').innerHTML = v.renders.map((r) => `<figure><img src="../img/views/${esc(r.id)}-1200.webp" alt="${esc(r.title)}" loading="lazy" decoding="async" width="1200" height="675"><figcaption class="mono">${esc(r.title)} · ${esc(r.master_plan)} zoning</figcaption></figure>`).join('');
+    }).catch(() => { viewsBuilt = false; $('#views').textContent = 'Could not load the renders. Please reload the page.'; });
+  }
+  const h = (location.hash || '').slice(1);
+  if (h === 'sheets' || h === 'views') show('t-' + h);
+})();
+</script>
+</body>
+</html>

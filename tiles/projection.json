@@ -1,0 +1,195 @@
+{
+ "full_res": {
+  "w": 38400,
+  "h": 21600,
+  "level": 4,
+  "dzi_level": 16,
+  "m_per_px": 1.770833
+ },
+ "camera": {
+  "type": "orthographic",
+  "centre_lon_lat": [
+   103.843,
+   1.352
+  ],
+  "centre_3414": [
+   29077.433,
+   37122.809
+  ],
+  "azim_deg": -25.0,
+  "bearing_of_view_deg": 335.0,
+  "elev_deg": 40,
+  "frame_width_m": 68000
+ },
+ "ground_3414_to_px": {
+  "matrix": [
+   [
+    0.5117973385618729,
+    0.23865501839474793,
+    -4541.297390900134
+   ],
+   [
+    0.1534044888136571,
+    -0.32897698789811874,
+    18551.94114280019
+   ]
+  ],
+  "note": "[x, y] = M @ [X, Y, 1]; X/Y in EPSG:3414 (SVY21) metres; full-res px, origin top-left, ground level (slab top)"
+ },
+ "px_to_ground_3414": {
+  "matrix": [
+   [
+    1.6049200395440675,
+    1.1642827177872623,
+    -14311.285265783923
+   ],
+   [
+    0.7483865051658221,
+    -2.4968123457244618,
+    49719.36136579151
+   ]
+  ],
+  "note": "[X, Y] = M @ [x, y, 1]"
+ },
+ "lonlat_to_px_affine": {
+  "matrix": [
+   [
+    56958.14286202124,
+    26388.999876810136,
+    -5931182.180092207
+   ],
+   [
+    17072.150803380257,
+    -36376.88498167242,
+    -1712842.0540784567
+   ]
+  ],
+  "max_error_px": 1.57,
+  "note": "[x, y] = M @ [lon, lat, 1]; good to max_error_px over the frame"
+ },
+ "lonlat_to_px_quadratic": {
+  "coef": [
+   [
+    55844.84317645438,
+    28747.01959969388,
+    -5874936.460490138,
+    5.504977908315934,
+    -22.70507622205535,
+    -0.03681402637250961
+   ],
+   [
+    18606.896750234955,
+    -35646.14257931674,
+    -1793017.6134135043,
+    -7.344386105047035,
+    -7.031662517347691,
+    -0.19028299253172368
+   ]
+  ],
+  "terms": [
+   "lon",
+   "lat",
+   "1",
+   "lon^2",
+   "lon*lat",
+   "lat^2"
+  ],
+  "max_error_px": 0.064
+ },
+ "px_to_lonlat_quadratic": {
+  "coef": [
+   [
+    1.4421078313974134e-05,
+    1.0465848216489995e-05,
+    103.45310611468693,
+    3.106991201947938e-14,
+    -1.017549115616883e-13,
+    -9.674674122729245e-14
+   ],
+   [
+    6.770334294505188e-06,
+    -2.2578583824152332e-05,
+    1.4658889015673024,
+    -4.297480412997883e-14,
+    -5.87375516508141e-14,
+    -2.3284025869688847e-14
+   ]
+  ],
+  "terms": [
+   "x",
+   "y",
+   "1",
+   "x^2",
+   "x*y",
+   "y^2"
+  ]
+ },
+ "svy21_proj4": "+proj=tmerc +lat_0=1.36666666666667 +lon_0=103.833333333333 +k=1 +x_0=28001.642 +y_0=38744.572 +ellps=WGS84 +units=m +no_defs",
+ "height": {
+  "formula": "y_top = y_ground + top_dy_full_px_per_m[level] * height_m (full-res px)",
+  "note": "a point h metres above the ground draws top_dy_full_px_per_m * h full-res px higher (negative = up) at that level (z exaggeration differs per level); divide by 2^(4-L) for level px. Sea level is slab_m[level] * cos(elev) metres below the ground: dy_sea_full_px = slab_m * cos(elev) / m_per_px_full"
+ },
+ "levels": [
+  {
+   "level": 0,
+   "dzi_level": 12,
+   "w": 2400,
+   "h": 1350,
+   "m_per_px": 28.33333,
+   "z_exaggeration": 3.5,
+   "slab_m": 420.0,
+   "top_dy_full_px_per_m": -1.514064,
+   "landmark_plan_scale_must": 3.2,
+   "landmark_plan_scale": 1.9
+  },
+  {
+   "level": 1,
+   "dzi_level": 13,
+   "w": 4800,
+   "h": 2700,
+   "m_per_px": 14.16667,
+   "z_exaggeration": 2.5,
+   "slab_m": 294.0,
+   "top_dy_full_px_per_m": -1.081475,
+   "landmark_plan_scale_must": 2.0,
+   "landmark_plan_scale": 1.409
+  },
+  {
+   "level": 2,
+   "dzi_level": 14,
+   "w": 9600,
+   "h": 5400,
+   "m_per_px": 7.08333,
+   "z_exaggeration": 1.8,
+   "slab_m": 205.8,
+   "top_dy_full_px_per_m": -0.778662,
+   "landmark_plan_scale_must": 1.4,
+   "landmark_plan_scale": 1.164
+  },
+  {
+   "level": 3,
+   "dzi_level": 15,
+   "w": 19200,
+   "h": 10800,
+   "m_per_px": 3.54167,
+   "z_exaggeration": 1.8,
+   "slab_m": 144.06,
+   "top_dy_full_px_per_m": -0.778662,
+   "landmark_plan_scale_must": 1.0,
+   "landmark_plan_scale": 1.0
+  },
+  {
+   "level": 4,
+   "dzi_level": 16,
+   "w": 38400,
+   "h": 21600,
+   "m_per_px": 1.77083,
+   "z_exaggeration": 1.8,
+   "slab_m": 100.84,
+   "top_dy_full_px_per_m": -0.778662,
+   "landmark_plan_scale_must": 1.0,
+   "landmark_plan_scale": 1.0
+  }
+ ],
+ "level_px": "level L px = full-res px / 2^(4-L); every level and era shares this projection (pixel-exact)"
+}

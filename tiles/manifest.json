@@ -1,0 +1,844 @@
+{
+ "format": {
+  "type": "DZI (Deep Zoom), OpenSeadragon",
+  "tile_size": 512,
+  "overlap": 1,
+  "tile_format": "webp",
+  "webp_quality": 80,
+  "levels": "DZI level 12 + n = our Ln (Ln = 2400 * 2^n px wide); DZI levels 0-11 are downsampled from L0",
+  "webp_quality_hd": 90,
+  "hd": "hi-DPI pyramid per era (eras.<era>.hd): the same 512 px / 1 px overlap DZI grid on the next level's px grid. dz 13 = L0 rendered at 2x (4800 x 2700), dz 14 = L1 at 2x (9600 x 5400), dz 7-12 = Lanczos downsamples of dz 13. Main dz 12 / 13 are Lanczos halves of the 2x renders and dz 0-11 derive from dz 12; dz 0-13 (main) and all hd tiles are q90 sharp_yuv, L2-L4 (dz 14-16) stay q80."
+ },
+ "full_res": {
+  "w": 38400,
+  "h": 21600,
+  "level": 4,
+  "dzi_level": 16,
+  "m_per_px": 1.770833
+ },
+ "projection": "projection.json",
+ "levels": [
+  {
+   "level": 0,
+   "dzi_level": 12,
+   "w": 2400,
+   "h": 1350,
+   "m_per_px": 28.33333,
+   "z_exaggeration": 3.5,
+   "slab_m": 420.0,
+   "top_dy_full_px_per_m": -1.514064,
+   "landmark_plan_scale_must": 3.2,
+   "landmark_plan_scale": 1.9
+  },
+  {
+   "level": 1,
+   "dzi_level": 13,
+   "w": 4800,
+   "h": 2700,
+   "m_per_px": 14.16667,
+   "z_exaggeration": 2.5,
+   "slab_m": 294.0,
+   "top_dy_full_px_per_m": -1.081475,
+   "landmark_plan_scale_must": 2.0,
+   "landmark_plan_scale": 1.409
+  },
+  {
+   "level": 2,
+   "dzi_level": 14,
+   "w": 9600,
+   "h": 5400,
+   "m_per_px": 7.08333,
+   "z_exaggeration": 1.8,
+   "slab_m": 205.8,
+   "top_dy_full_px_per_m": -0.778662,
+   "landmark_plan_scale_must": 1.4,
+   "landmark_plan_scale": 1.164
+  },
+  {
+   "level": 3,
+   "dzi_level": 15,
+   "w": 19200,
+   "h": 10800,
+   "m_per_px": 3.54167,
+   "z_exaggeration": 1.8,
+   "slab_m": 144.06,
+   "top_dy_full_px_per_m": -0.778662,
+   "landmark_plan_scale_must": 1.0,
+   "landmark_plan_scale": 1.0
+  },
+  {
+   "level": 4,
+   "dzi_level": 16,
+   "w": 38400,
+   "h": 21600,
+   "m_per_px": 1.77083,
+   "z_exaggeration": 1.8,
+   "slab_m": 100.84,
+   "top_dy_full_px_per_m": -0.778662,
+   "landmark_plan_scale_must": 1.0,
+   "landmark_plan_scale": 1.0
+  }
+ ],
+ "eras": {
+  "2003": {
+   "dzi": "2003/2003.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": 2003,
+   "master_plan": "MP2003",
+   "bytes": 59584590,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 339356,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 72.4,
+     "prep_s": 17.6
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1157078,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 150.2,
+     "prep_s": 20.3
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 2922342,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 552.1,
+     "prep_s": 23.4
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 10947898,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1892.6,
+     "prep_s": 23.6
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 37877752,
+     "chunks_3d": 91,
+     "chunks_total": 209,
+     "render_s": 4236.6,
+     "prep_s": 23.7
+    }
+   },
+   "preview": "2003/L0.png",
+   "hd": {
+    "files": "2003/2003_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4474868,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 912310,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 54.5,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3052236,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 231.4,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  },
+  "2008": {
+   "dzi": "2008/2008.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": 2008,
+   "master_plan": "MP2008",
+   "bytes": 60528978,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 343064,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 70.0,
+     "prep_s": 15.2
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1168446,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 142.0,
+     "prep_s": 16.3
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 2974140,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 569.0,
+     "prep_s": 18.2
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 11192648,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1751.9,
+     "prep_s": 18.5
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 38439474,
+     "chunks_3d": 91,
+     "chunks_total": 209,
+     "render_s": 3996.4,
+     "prep_s": 18.4
+    }
+   },
+   "preview": "2008/L0.png",
+   "hd": {
+    "files": "2008/2008_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4522916,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 924512,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 53.4,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3082740,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 203.4,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  },
+  "2014": {
+   "dzi": "2014/2014.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": 2014,
+   "master_plan": "MP2014",
+   "bytes": 61603413,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 347026,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 74.9,
+     "prep_s": 24.6
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1184408,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 173.4,
+     "prep_s": 31.2
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 3045586,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 682.4,
+     "prep_s": 29.6
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 11429868,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1989.3,
+     "prep_s": 24.4
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 39110520,
+     "chunks_3d": 91,
+     "chunks_total": 209,
+     "render_s": 4055.7,
+     "prep_s": 23.8
+    }
+   },
+   "preview": "2014/L0.png",
+   "hd": {
+    "files": "2014/2014_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4585468,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 935538,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 50.4,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3129150,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 196.3,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  },
+  "2019": {
+   "dzi": "2019/2019.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": 2019,
+   "master_plan": "MP2019",
+   "bytes": 62723947,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 350522,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 69.5,
+     "prep_s": 15.2
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1203990,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 151.6,
+     "prep_s": 16.4
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 3112524,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 577.2,
+     "prep_s": 20.0
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 11677304,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1829.5,
+     "prep_s": 18.8
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 39788682,
+     "chunks_3d": 91,
+     "chunks_total": 209,
+     "render_s": 4315.9,
+     "prep_s": 21.7
+    }
+   },
+   "preview": "2019/L0.png",
+   "hd": {
+    "files": "2019/2019_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4668832,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 948792,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 51.5,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3194538,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 219.2,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  },
+  "2025": {
+   "dzi": "2025/2025.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": 2025,
+   "master_plan": "MP2025",
+   "bytes": 64299025,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 356466,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 68.0,
+     "prep_s": 19.0
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1228632,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 122.6,
+     "prep_s": 21.0
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 3219026,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 403.9,
+     "prep_s": 24.9
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 12037502,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1163.8,
+     "prep_s": 22.8
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 40732964,
+     "chunks_3d": 91,
+     "chunks_total": 209,
+     "render_s": 2383.6,
+     "prep_s": 23.5
+    }
+   },
+   "preview": "2025/L0.png",
+   "hd": {
+    "files": "2025/2025_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4777098,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 966384,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 50.2,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3278712,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 222.1,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  },
+  "2030": {
+   "dzi": "2030/2030.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": 2030,
+   "master_plan": "MP2025",
+   "bytes": 64817802,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 357808,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 60.2,
+     "prep_s": 19.8
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1237988,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 109.5,
+     "prep_s": 20.6
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 3243020,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 533.3,
+     "prep_s": 23.3
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 12121484,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1397.9,
+     "prep_s": 21.8
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 41053800,
+     "chunks_3d": 92,
+     "chunks_total": 209,
+     "render_s": 2261.0,
+     "prep_s": 21.7
+    }
+   },
+   "preview": "2030/L0.png",
+   "hd": {
+    "files": "2030/2030_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4837230,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 977326,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 175.8,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3325888,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 712.8,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  },
+  "far": {
+   "dzi": "far/far.dzi",
+   "width": 38400,
+   "height": 21600,
+   "max_level": 4,
+   "max_dzi_level": 16,
+   "year": "far",
+   "master_plan": "MP2025",
+   "bytes": 65317686,
+   "levels": {
+    "L0": {
+     "dzi_level": 12,
+     "w": 2400,
+     "h": 1350,
+     "tiles": 15,
+     "bytes": 364800,
+     "chunks_3d": 2,
+     "chunks_total": 2,
+     "render_s": 65.3,
+     "prep_s": 18.0
+    },
+    "L1": {
+     "dzi_level": 13,
+     "w": 4800,
+     "h": 2700,
+     "tiles": 60,
+     "bytes": 1254500,
+     "chunks_3d": 6,
+     "chunks_total": 6,
+     "render_s": 112.8,
+     "prep_s": 20.2
+    },
+    "L2": {
+     "dzi_level": 14,
+     "w": 9600,
+     "h": 5400,
+     "tiles": 209,
+     "bytes": 3274324,
+     "chunks_3d": 13,
+     "chunks_total": 15,
+     "render_s": 480.4,
+     "prep_s": 22.7
+    },
+    "L3": {
+     "dzi_level": 15,
+     "w": 19200,
+     "h": 10800,
+     "tiles": 836,
+     "bytes": 12200198,
+     "chunks_3d": 33,
+     "chunks_total": 60,
+     "render_s": 1274.4,
+     "prep_s": 21.3
+    },
+    "L4": {
+     "dzi_level": 16,
+     "w": 38400,
+     "h": 21600,
+     "tiles": 3225,
+     "bytes": 41292410,
+     "chunks_3d": 94,
+     "chunks_total": 209,
+     "render_s": 2732.9,
+     "prep_s": 21.3
+    }
+   },
+   "preview": "far/L0.png",
+   "hd": {
+    "files": "far/far_hd_files",
+    "min_dz": 7,
+    "max_dz": 14,
+    "width": 9600,
+    "height": 5400,
+    "tile_size": 512,
+    "overlap": 1,
+    "tile_format": "webp",
+    "webp_quality": 90,
+    "sharp_yuv": true,
+    "bytes": 4934386,
+    "levels": {
+     "L0": {
+      "dz": 13,
+      "w": 4800,
+      "h": 2700,
+      "tiles": 60,
+      "bytes": 1000802,
+      "chunks_3d": 6,
+      "chunks_total": 6,
+      "render_s": 174.9,
+      "anchors_match_1x": true
+     },
+     "L1": {
+      "dz": 14,
+      "w": 9600,
+      "h": 5400,
+      "tiles": 209,
+      "bytes": 3391286,
+      "chunks_3d": 13,
+      "chunks_total": 15,
+      "render_s": 641.5,
+      "anchors_match_1x": true
+     }
+    }
+   }
+  }
+ },
+ "changes": {
+  "events.json": 91715,
+  "items_2003.json": 379018,
+  "items_2008.json": 440466,
+  "items_2014.json": 498420,
+  "items_2019.json": 529351,
+  "items_2025.json": 695605,
+  "items_2030.json": 801970,
+  "items_far.json": 905486,
+  "land_yearly.json": 2524580,
+  "pair_2003_2008.json": 1757849,
+  "pair_2008_2014.json": 1286693,
+  "pair_2014_2019.json": 1172331,
+  "pair_2019_2025.json": 1099885,
+  "pair_2025_2030.json": 141424,
+  "pair_2030_far.json": 250323,
+  "reclamation.json": 152959,
+  "zoning_capture_2003_2008.json": 318975,
+  "zoning_capture_2008_2014.json": 341285,
+  "zoning_capture_2014_2019.json": 233876,
+  "zoning_capture_2019_2025.json": 233442
+ },
+ "sparse": null,
+ "depth_note": "every era is complete (no sparse tiles) and goes to L4 island-wide (38400 x 21600), so era crossfades and masked reveals compare like with like at every zoom. All eras share one projection and one DZI size.",
+ "total_bytes": 438875441
+}
